@@ -18,4 +18,13 @@ cd ..
 
 make
 ```
+## Arch Linux x86-64
+
+```bash
+sudo pacman -S gcc make premake freetype2 libevent sqlite irrlicht lua git
+git clone https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+premake4 gmake
+make -Cbuild
+```
 grame is in bin/debug
