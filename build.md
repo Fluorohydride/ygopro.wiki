@@ -31,7 +31,7 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
 7. Extract `sqlite-amalgamation-3081002.zip` and `cd` to this directory ffrom the visual studio command prompt. Type `lib /def:sqlite3.def /out:sqlite3.lib`. This will generate a `sqlite3.lib` file. Copy the `.h` files to `ygopro-master/sqlite3/include` and `sqlite3.lib` to `ygopro-master/sqlite3/lib`.
 8. Extract `premake-stable-windows.zip` to `ygopro-master/`.
 9. Open `ygopro-master/premake4.lua` and delete the following line
-```
+    ```
     if os.is("windows") then
     include "event"
     include "freetype"
@@ -39,19 +39,18 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
     include "lua"
     include "sqlite3"
     end
-```
-
+    ```
 10. `cd` to `ygopro-master` folder from the command prompt and type `premake4 vs2010`.
 11. Move the following files and folder from `ygopro-master` to `ygopro/build`
-```
-script/
-single/
-textures/
-cards.cdb
-lflist.conf
-strings.conf
-system.conf
-```
+    ```
+    script/
+    single/
+    textures/
+    cards.cdb
+    lflist.conf
+    strings.conf
+    system.conf
+    ```
 
 12. Open `ygopro-master/build/system.conf` in any editor and assign `use_d3d` to `0`. (This is important)
 13. Open `ygopro-master/ygo.sln` in visual studio and build the project.
