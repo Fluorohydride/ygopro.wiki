@@ -40,6 +40,7 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
     include "sqlite3"
     end
 ```
+
 10. `cd` to `ygopro-master` folder from the command prompt and type `premake4 vs2010`.
 11. Move the following files and folder from `ygopro-master` to `ygopro/build`
 ```
@@ -51,6 +52,7 @@ lflist.conf
 strings.conf
 system.conf
 ```
+
 12. Open `ygopro-master/build/system.conf` in any editor and assign `use_d3d` to `0`. (This is important)
 13. Open `ygopro-master/ygo.sln` in visual studio and build the project.
 
