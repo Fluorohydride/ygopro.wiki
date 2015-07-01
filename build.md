@@ -31,6 +31,7 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
 7. Extract `sqlite-amalgamation-3081002.zip` and `cd` to this directory ffrom the visual studio command prompt. Type `lib /def:sqlite3.def /out:sqlite3.lib`. This will generate a `sqlite3.lib` file. Copy the `.h` files to `ygopro-master/sqlite3/include` and `sqlite3.lib` to `ygopro-master/sqlite3/lib`.
 8. Extract `premake-stable-windows.zip` to `ygopro-master/`.
 9. Open `ygopro-master/premake4.lua` and delete the following line.
+    
     ```
     if os.is("windows") then
     include "event"
