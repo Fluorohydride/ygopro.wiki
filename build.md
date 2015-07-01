@@ -1,3 +1,59 @@
+## Windows with OpenGL support (without DirectX SDK)
+I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can be applied for other versions of windows and visual studio.
+
+1. Get the following packages from the link given
+  1. [libevent2](https://sourceforge.net/projects/levent/files/libevent/libevent-2.0/libevent-2.0.22-stable.tar.gz)
+  2. [freetype](http://gnuwin32.sourceforge.net/downlinks/freetype-bin-zip.php) 
+  3. [irrlicht](http://downloads.sourceforge.net/irrlicht/irrlicht-1.8.1.zip)
+  4. [lua](http://www.lua.org/ftp/lua-5.2.0.tar.gz)
+  5. [sqlite3 source](https://www.sqlite.org/2015/sqlite-amalgamation-3081002.zip) and [sqlite3 dll](https://www.sqlite.org/2015/sqlite-dll-win32-x86-3081002.zip).
+  6. [premake4](http://sourceforge.net/projects/premake/files/Premake/nightlies/premake-stable-windows.zip/download)
+2. Download the `ygopro` source from [here](https://github.com/Fluorohydride/ygopro/archive/master.zip).
+3. Build libevent using visual studio command prompt (from start menu in visual studio sdk).
+  1. Extract the `libevent` compressed file and `cd` to it from the visual studio command prompt.
+  2. Type `nmake Makefile.nmake`. This will generate a `event.lib` file.
+  3. Copy the include directory to `ygopro-master/event`. Also copy the files from `WIN32-Code` to the `ygopro-master/event/include` directory, maintaining the structure.
+  4. Copy the `event.lib` to `ygopro-master/event/lib`.
+4. Extract the  `freetype` compressed file and copy the include folder to `ygopro-master/freetype`. Also copy the lib folder to `ygopro-master/freetype`.
+5. Now we'll build `irrlicht`.
+  1. Extract the `irrlicht-1.8.1.zip` and open the `irrlicht-1.8.1/source/Irrlicht/Irrlicht10.0.sln`.
+  2. Open `IrrCompileConfig.h` from the visual studio solution bar. Find the line `#define _IRR_COMPILE_WITH_DIRECT3D_9_` and comment it.
+  3. Find the line `#define _IRR_COMPILE_WITH_DIRECTINPUT_JOYSTICK_` and comment it.
+  4. Now select `Static lib Debug` in visual studio and build `irrlicht`.
+  5. Copy the include folder to `ygopro-master/irrlicht`. Also copy the file `lib/Win64-visualStudio/Irrlicht.lib` to folder `ygopro-master/irrlicht/lib`.
+6. Now we'll build `lua` in visual studio.
+  1. Extract the file `lua-5.2.0.tar.gz`.
+  2. Open visual studio and create an empty c++ project at any desired location.
+  3. Now in the `header` folder(in visual studio) right click to add an existing item. Now select all the `.hpp` and `.h` files.
+  4. Now right click the `source` folder and select `add existing item` and select all `.c` and files.
+  5. Build the project (Debug or Release).
+  6. Copy `lauxlib.h`, `lua.h`, `lua.hpp`, `luaconf.h` and `lualib.h` to `ygopro-master/lua/include`. Also copy the `lua.lib` from the `Debug` folder (from `Lua` project we just build) to `ygopro-master/lua/lib`.
+7. Extract `sqlite-amalgamation-3081002.zip` and `cd` to this directory ffrom the visual studio command prompt. Type `lib /def:sqlite3.def /out:sqlite3.lib`. This will generate a `sqlite3.lib` file. Copy the `.h` files to `ygopro-master/sqlite3/include` and `sqlite3.lib` to `ygopro-master/sqlite3/lib`.
+8. Extract `premake-stable-windows.zip` to `ygopro-master/`.
+9. Open `ygopro-master/premake4.lua` and delete the following line
+```
+    if os.is("windows") then
+    include "event"
+    include "freetype"
+    include "irrlicht"
+    include "lua"
+    include "sqlite3"
+    end
+```
+10. `cd` to `ygopro-master` folder from the command prompt and type `premake4 vs2010`.
+11. Move the following files and folder from `ygopro-master` to `ygopro/build`
+```
+script/
+single/
+textures/
+cards.cdb
+lflist.conf
+strings.conf
+system.conf
+```
+12. Open `ygopro-master/build/system.conf` in any editor and assign `use_d3d` to `0`. (This is important)
+13. Open `ygopro-master/ygo.sln` in visual studio and build the project.
+
 ## Fedora 18 x86-64
 
 ```bash
