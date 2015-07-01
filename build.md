@@ -10,11 +10,11 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
   6. [premake4](http://sourceforge.net/projects/premake/files/Premake/nightlies/premake-stable-windows.zip/download)
 2. Download the `ygopro` source from [here](https://github.com/Fluorohydride/ygopro/archive/master.zip).
 3. Build libevent using visual studio command prompt (from start menu in visual studio sdk).
-  1. Extract the `libevent` compressed file and `cd` to it from the visual studio command prompt.
+  1. Extract the `libevent-2.0.22-stable.tar.gz` compressed file and `cd` to it from the visual studio command prompt.
   2. Type `nmake Makefile.nmake`. This will generate a `event.lib` file.
   3. Copy the include directory to `ygopro-master/event`. Also copy the files from `WIN32-Code` to the `ygopro-master/event/include` directory, maintaining the structure.
   4. Copy the `event.lib` to `ygopro-master/event/lib`.
-4. Extract the  `freetype` compressed file and copy the include folder to `ygopro-master/freetype`. Also copy the lib folder to `ygopro-master/freetype`.
+4. Extract the  `freetype-2.3.5-1-bin.zip` file and copy the include folder to `ygopro-master/freetype`. Also copy the lib folder to `ygopro-master/freetype`.
 5. Now we'll build `irrlicht`.
   1. Extract the `irrlicht-1.8.1.zip` and open the `irrlicht-1.8.1/source/Irrlicht/Irrlicht10.0.sln`.
   2. Open `IrrCompileConfig.h` from the visual studio solution bar. Find the line `#define _IRR_COMPILE_WITH_DIRECT3D_9_` and comment it.
