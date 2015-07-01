@@ -55,7 +55,7 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
 
 12. Open `ygopro-master/build/system.conf` in any editor and assign `use_d3d` to `0`. (This is important)
 13. Open `ygopro-master/ygo.sln` in visual studio and add all the `include` and `lib` folder to your project.
-14 Create an empty file named `ygopro.rc` in `ygopro-master/gframe` folder and build the project.
+14. Create an empty file named `ygopro.rc` in `ygopro-master/gframe` folder and build the project.
 15. You will be needing `freetype6.dll`, `sqlite3.dll` and `zlib1.dll` which can be found in the there source package or can be downloaded from the internet.
 
 ## Fedora 18 x86-64
