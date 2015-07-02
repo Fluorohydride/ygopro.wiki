@@ -87,4 +87,4 @@ cd ygopro
 premake4 gmake
 make -Cbuild
 ```
-grame is in bin/debug
+game is in bin/debug
