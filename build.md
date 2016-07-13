@@ -90,7 +90,7 @@ make -Cbuild
 ## Ubuntu 16.04
 
 ```bash
-sudo apt-get install build-essential git libirrlicht-dev libfreetype6-dev libglu1-mesa-dev libevent-dev liblua5.2-devliblua5.2-dev
+sudo apt-get install build-essential git libirrlicht-dev libfreetype6-dev libglu1-mesa-dev libevent-dev liblua5.2-dev
 sudo ln -s /usr/lib/x86_64-linux-gnu/liblua5.2.so /usr/lib/x86_64-linux-gnu/liblua.so
 git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
