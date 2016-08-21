@@ -98,3 +98,12 @@ premake4 gmake
 make -Cbuild
 ```
 game is in bin/debug
+
+you might need to init git submodules `ocgcore` and `script` before you start compiling
+```bash
+...
+cd ygopro
+git submodule update --init --recursive
+premake4 gmake
+...
+```
