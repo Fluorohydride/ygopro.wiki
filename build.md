@@ -87,13 +87,15 @@ cd ygopro
 premake4 gmake
 make -Cbuild
 ```
-## Ubuntu 16.04
+
+## Ubuntu 17.10
 
 ```bash
-sudo apt-get install build-essential git libirrlicht-dev libfreetype6-dev libglu1-mesa-dev libevent-dev liblua5.2-dev
+sudo apt-get install build-essential git libirrlicht-dev libfreetype6-dev libglu1-mesa-dev libevent-dev liblua5.2-dev libsqlite3-dev premake4
 sudo ln -s /usr/lib/x86_64-linux-gnu/liblua5.2.so /usr/lib/x86_64-linux-gnu/liblua.so
 git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
+git submodule update --init --recursive
 premake4 gmake
 make -Cbuild
 ```
@@ -101,9 +103,28 @@ game is in bin/debug
 
 you might need to init git submodules `ocgcore` and `script` before you start compiling
 ```bash
-...
 cd ygopro
 git submodule update --init --recursive
 premake4 gmake
-...
 ```
+
+maybe you will get the warning `Permission Denied`
+please edit the .git/config
+```vim
+[submodule "ocgcore"]
+	active = true
+	url = https://github.com/Fluorohydride/ygopro-core.git
+[submodule "script"]
+	active = true
+	url = https://github.com/Fluorohydride/ygopro-scripts.git
+```
+
+you need to modified the system.conf
+
+```vim
+textfont = /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc 14
+numfont = /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+```
+
+finished!
+![](https://i.imgur.com/xn46tUf.png)
