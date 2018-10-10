@@ -1,8 +1,8 @@
 ## ygopro
 A script engine for "yu-gi-oh!" and sample gui
 
-### [User Manual](https://github.com/Fluorohydride/ygopro/wiki/User-Manual)
-to be added
+### User Manual
+see [wiki page](https://github.com/Fluorohydride/ygopro/wiki/User-Manual).
 ### [Build](https://github.com/Fluorohydride/ygopro/wiki/build)
 to be added
 ### Card Scripting
