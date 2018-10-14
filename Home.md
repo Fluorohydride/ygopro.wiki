@@ -3,6 +3,7 @@ A script engine for "yu-gi-oh!" and sample gui
 
 ### User Manual
 see [wiki page](https://github.com/Fluorohydride/ygopro/wiki/User-Manual).
+
 ### Build (CMake)
 First get dependences, for details, see wiki (to be added).   
 Then generate project files to build:  
@@ -19,16 +20,22 @@ mkdir build && cd build
 # generate make file
 cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" ..  
 # build
-make
+cmake --build .
 
 # Windows
 # generate visual studio project
+# to target WinXP, add -T "v141_xp"
 cmake -G "Visual Studio 15 2017" ..
-# open \build\ygopro.sln and build
+# build
+cmake --build . --config Release
+# or open \build\ygopro.sln to build
 
-# or use cmake GUI to config and generate project files
+
+# or use cmake GUI(ccmake or cmake-gui) to config and generate project files
 ```
+
 ### Card Scripting
 to be added
+
 ### Contribution Guidelines
 to be added
