@@ -11,7 +11,15 @@ Then generate project files to build:
 # get source code
 git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
+#you may need to change .gitmodules to url's to https://github.com/Fluorohydride/ygopro-core.git and https://github.com/Fluorohydride/ygopro-scripts.git
 git submodule update --init --recursive
+
+# Download Required libs
+-libevent[event]
+-libirrlicht[irrlicht]
+-libsqlite3[sqlite3]
+-liblua[lua]
+-libfreetype[freetype]
 
 # out-of-source build
 mkdir build && cd build  
