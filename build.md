@@ -25,7 +25,7 @@ I'm using Windows 7 and Visual Sudio 2010 for this setup. Similar procedure can 
   1. Extract the file `lua-5.2.0.tar.gz`.
   2. Open visual studio and create an empty c++ project at any desired location.
   3. Now in the `header` folder(in visual studio) right click to add an existing item. Now select all the `.hpp` and `.h` files.
-  4. Now right click the `source` folder and select `add existing item` and select all `.c` and files.
+  4. Now right click the `source` folder and select `add existing item` and select all `.c` and files. **Note:** In visual studio you must add /FORCE to the Additional Options section under Project/project properties/Linker/Command line. **Note:** In visual studio you must Project/Project properties/(C/C++)/Advanced/Disable Specific Warnings to 4996.
   5. Build the project (Debug or Release).
   6. Copy `lauxlib.h`, `lua.h`, `lua.hpp`, `luaconf.h` and `lualib.h` to `ygopro-master/lua/include`. Also copy the `lua.lib` from the `Debug` folder (from `Lua` project we just build) to `ygopro-master/lua/lib`.
 7. Extract `sqlite-amalgamation-3081002.zip` and `cd` to this directory ffrom the visual studio command prompt. Type `lib /def:sqlite3.def /out:sqlite3.lib`. This will generate a `sqlite3.lib` file. Copy the `.h` files to `ygopro-master/sqlite3/include` and `sqlite3.lib` to `ygopro-master/sqlite3/lib`.
