@@ -40,6 +40,7 @@ cmake --build . --config Release
 
 
 # or use cmake GUI(ccmake or cmake-gui) to config and generate project files
+# see https://cmake.org/runningcmake/
 ```
 
 ### Card Scripting
