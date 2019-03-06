@@ -1,10 +1,10 @@
-###effect category:
+### effect category:
 * CATEGORY_NEGATE
 * CATEGORY_SPECIAL_SUMMON
 * CATEGORY_HANDES
 * CATEGORY_DISABLE_SUMMON
 
-###operation info:
+### operation info:
 * CATEGORY_DESTROY
 * CATEGORY_DAMAGE
 * CATEGORY_RECOVER
@@ -16,7 +16,7 @@
 * CATEGORY_COIN(ラッキー・チャンス！)
 * CATEGORY_SPECIAL_SUMMON(GLOBALFLAG_SPSUMMON_COUNT)
 
-###necro valley operation info:
+### necro valley operation info:
 * CATEGORY_SPECIAL_SUMMON
 * CATEGORY_REMOVE
 * CATEGORY_TOHAND
