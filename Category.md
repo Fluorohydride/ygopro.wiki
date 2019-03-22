@@ -36,11 +36,11 @@ Usage: 84749824 神の警告
 ### operation info:
 * CATEGORY_SPECIAL_SUMMON
 
-Usage: GLOBALFLAG_SPSUMMON_COUNT, 47355498 王家の眠る谷－ネクロバレー
+Usage: GLOBALFLAG_SPSUMMON_COUNT、47355498 王家の眠る谷－ネクロバレー
 
 * CATEGORY_TOHAND
 
-Usage: 54762426 埋蔵金の地図, 983995 リ・バウンド, 47355498 王家の眠る谷－ネクロバレー
+Usage: 54762426 埋蔵金の地図、983995 リ・バウンド、47355498 王家の眠る谷－ネクロバレー
 
 * CATEGORY_REMOVE
 * CATEGORY_TODECK
@@ -50,6 +50,9 @@ Usage: 54762426 埋蔵金の地図, 983995 リ・バウンド, 47355498 王家�
 Usage: 47355498 王家の眠る谷－ネクロバレー
 
 * CATEGORY_DESTROY
+
+Usage: 44508094 スターダスト・ドラゴン
+
 * CATEGORY_DAMAGE
 * CATEGORY_RECOVER
 * CATEGORY_HANDES
