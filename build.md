@@ -118,8 +118,14 @@ please edit the .git/config
 	active = true
 	url = https://github.com/Fluorohydride/ygopro-scripts.git
 ```
+if you get this error **attempt to call global 'startproject' (a nil value)**
 
-you need to modified the system.conf
+please edit the file **ygopro/premake4.lua** to delete this line: 
+```startproject "ygopro"```
+
+reference :[Startup projects are currently only supported by Visual Studio.](https://github.com/premake/premake-core/wiki/startproject)
+
+you need to modified the **system.conf**
 
 ```vim
 textfont = /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc 14
