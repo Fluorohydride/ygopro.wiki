@@ -58,6 +58,9 @@ mkdir build && cd build
 cmake -G "Visual Studio 15 2017" ..
 # or other version of visual studio
 
+# config
+cmake -DEVENT__DISABLE_BENCHMARK=ON -DEVENT__DISABLE_DEBUG_MODE=ON -DEVENT__DISABLE_OPENSSL=ON -DEVENT__DISABLE_REGRESS=ON -DEVENT__DISABLE_SAMPLES=ON -DEVENT__DISABLE_TESTS=ON -DEVENT__LIBRARY_TYPE=STATIC -DEVENT__MSVC_STATIC_RUNTIME=ON .
+
 # build
 cmake --build . --config Release
 # or open \build\ygopro.sln to build
