@@ -18,8 +18,9 @@ Libevent: https://github.com/libevent/libevent/archive/release-2.1.11-stable.zip
 Freetype: https://www.freetype.org/download.html  
 Sqlite: https://www.sqlite.org/download.html  
 Irrlicht: http://irrlicht.sourceforge.net/?page_id=10  
+Lua: http://www.lua.org/ftp/lua-5.3.5.tar.gz
 ```
-extract them to the `ygopro` folder, changes the name of source code folders to `event freetype irrlicht sqlite3`  
+extract them to the `ygopro` folder, changes the name of source code folders to `event freetype irrlicht sqlite3 lua`  
 the file structure should as follows
 ```
 ygopro
@@ -34,10 +35,12 @@ ygopro
   sqlite3
     sqlite3.h
     ...
+  lua
+    ...
   CMakeLists.txt
   ...
 ```
-Libevent and Freetype are already cmake projects, we need add CMakeLists.txt to sqlite3 and irrlicht:
+Libevent and Freetype are already cmake projects, we need add CMakeLists.txt to sqlite3, lua and irrlicht:
 ```
 project (sqlite3)
 
@@ -45,6 +48,17 @@ set (SRC_FILES sqlite3.h sqlite3.c)
 source_group(src FILES ${SRC_FILES})
 
 add_library (sqlite3 STATIC ${SRC_FILES})
+```
+
+```
+project (lua)
+
+set (AUTO_FILES_RESULT)
+AutoFiles("." "src" "\\.(cpp|c|h)$" "lua.c|luac.c")
+
+set_source_files_properties(${AUTO_FILES_RESULT} PROPERTIES LANGUAGE CXX)
+
+add_library (lua STATIC ${AUTO_FILES_RESULT})
 ```
 for irrlicht, you can refer to https://github.com/DailyShana/irrlicht  
 
@@ -74,8 +88,7 @@ cmake --build . --config Release
 install dependencies
 ```
 # Debian/Ubuntu
-sudo apt install libfreetype6-dev libevent-dev libsqlite3-dev libirrlicht-dev libgl1-mesa-dev libglu-dev
-
+sudo apt install libfreetype6-dev libevent-dev libsqlite3-dev libirrlicht-dev liblua5.3-dev libgl1-mesa-dev libglu-dev
 ```
 get source code
 ```
