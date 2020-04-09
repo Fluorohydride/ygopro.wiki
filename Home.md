@@ -89,6 +89,8 @@ install dependencies
 ```
 # Debian/Ubuntu
 sudo apt install libfreetype6-dev libevent-dev libsqlite3-dev libirrlicht-dev liblua5.3-dev libgl1-mesa-dev libglu-dev
+
+# If build dependencies from source, note that the lua library must be built as c++
 ```
 get source code
 ```
