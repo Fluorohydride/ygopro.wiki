@@ -19,7 +19,7 @@ Freetype: https://www.freetype.org/download.html
 Sqlite: https://www.sqlite.org/download.html  
 Irrlicht: http://irrlicht.sourceforge.net/?page_id=10  
 ```
-extra them to the `ygopro` folder, changes the name of source code folders to `event freetype irrlicht sqlite3`  
+extract them to the `ygopro` folder, changes the name of source code folders to `event freetype irrlicht sqlite3`  
 the file structure should as follows
 ```
 ygopro
