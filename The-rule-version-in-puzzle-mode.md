@@ -24,7 +24,7 @@ If your script of puzzle mode uses an old rule, please set the 2nd argument of D
 以选项`flag`及规则版本`rule`开始布局。
 
 `flag`  
-参考 `common.h`的定义.  
+参考 `common.h`的定义。  
 残局模式：  
 DUEL_ATTACK_FIRST_TURN | DUEL_SIMPLE_AI
 
@@ -36,4 +36,4 @@ DUEL_ATTACK_FIRST_TURN | DUEL_SIMPLE_AI
 5: 大师规则2020 (现在)  
 如果没有设置，默认值为目前的版本(5)。
  
-如果残局模式的脚本使用旧版规则，请设置Debug.ReloadFieldBegin()的第二个引数.
+如果残局模式的脚本使用旧版规则，请设置Debug.ReloadFieldBegin()的第二个引数。
