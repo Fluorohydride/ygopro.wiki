@@ -79,8 +79,6 @@ cd ..
 
 * Unzip the downloaded sqlite3 to the project folder and rename it to `sqlite3` (**There is a "3"**)
 
-* Unzip the downloaded libevent to the project folder and rename it to `event`
-
 * Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
 
 ### Patch Irrlicht
