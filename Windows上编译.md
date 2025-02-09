@@ -32,9 +32,9 @@
 
   只有这个版本被测试过，暂时不建议使用新的版本
 
-* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
+* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
 
-  只有这个版本被测试过，而且需要打中文支持的补丁才能用
+  Irrlicht的修改版，增加了中文支持等功能，只有这个版本被测试过
 
 * [Lua-5.4](https://www.lua.org/download.html)
 
@@ -81,15 +81,15 @@ cd ..
 
 * 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
 
-### 为irrlicht打中文补丁
+### 为Irrlicht打中文补丁
 
-原版irrlicht不支持中文复制粘贴，不支持输入法，需要打补丁，进入irrlicht文件夹运行
+原版Irrlicht不支持中文复制粘贴，不支持输入法，需要打补丁
+
+所以如果你使用的不是[修改好的版本](https://github.com/mercury233/irrlicht)，可能需要进入irrlicht文件夹运行
 
 ```bash
 patch -p1 < irrlicht.patch
 ```
-
-也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
 ## 生成项目文件并编译
 

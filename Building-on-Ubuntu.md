@@ -31,9 +31,9 @@ Install via apt:
 
 The following two dependency libraries need their **source codes** to be manually downloaded and statically compiled
 
-* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
+* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
 
-  Only this version has been tested and needs to be patched with Chinese support
+  Only this version has been tested
 
 * [Lua-5.4](https://www.lua.org/download.html)
 
@@ -66,16 +66,6 @@ cd ..
 * Unzip the downloaded lua to the project folder and rename it to `lua`
 
 * Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
-
-### Patch Irrlicht
-
-The original version of Irrlicht does not support Chinese copy and paste, does not support input method, and needs to be patched. Enter the Irrlicht folder and run
-
-```bash
-patch -p1 < irrlicht.patch
-```
-
-You can also use the [modified version](https://github.com/mercury233/irrlicht) directly
 
 ## Generate project files and compile
 

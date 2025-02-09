@@ -40,9 +40,9 @@ Install via brew:
 
 The following two dependency libraries need their **source codes** to be manually downloaded and statically compiled
 
-* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
+* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
 
-  Only this version has been tested and needs to be patched with Chinese support
+  Only this version has been tested
 
 * [Lua-5.4](https://www.lua.org/download.html)
 
@@ -87,16 +87,6 @@ cp -r ./premake/lua .
 ```bash
 cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
 ```
-
-### Patch Irrlicht
-
-The original version of Irrlicht does not support Chinese, and needs to be patched. Enter the Irrlicht folder and run
-
-```bash
-patch -p1 < irrlicht.patch
-```
-
-You can also use the [modified version](https://github.com/mercury233/irrlicht) directly
 
 ### Compile irrlicht and install to system
 

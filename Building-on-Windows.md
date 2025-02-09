@@ -32,9 +32,9 @@ At present, there is no mature solution for the installation of dependency libra
 
   Only this version has been tested. It is not recommended to use the new version for the time being
 
-* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
+* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
 
-  Only this version has been tested and needs to be patched with Chinese support
+  A fork of Irrlicht, patched with Chinese support, only this version has been tested
 
 * [Lua-5.4](https://www.lua.org/download.html)
 
@@ -83,13 +83,13 @@ cd ..
 
 ### Patch Irrlicht
 
-The original version of Irrlicht does not support Chinese copy and paste, does not support input method, and needs to be patched. Enter the Irrlicht folder and run
+The [original version](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip) of Irrlicht does not support Chinese copy and paste, does not support input method
+
+So if you are **not** using this [modified version](https://github.com/mercury233/irrlicht), you may need to enter the Irrlicht folder and run
 
 ```bash
 patch -p1 < irrlicht.patch
 ```
-
-You can also use the [modified version](https://github.com/mercury233/irrlicht) directly
 
 ## Generate project files and compile
 

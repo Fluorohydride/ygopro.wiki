@@ -31,9 +31,9 @@
 
 以下两个依赖库需要手工下载**源代码**并静态编译
 
-* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
+* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
 
-  只有这个版本被测试过，而且需要打中文支持的补丁才能用
+  只有这个版本被测试过
 
 * [Lua-5.4](https://www.lua.org/download.html)
 
@@ -67,16 +67,6 @@ cd ..
 * 将下载的lua解压到项目文件夹，重命名为`lua`
 
 * 将premake文件夹内`irrlicht`和`lua`文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
-
-### 为irrlicht打中文补丁
-
-原版irrlicht不支持中文，需要打补丁，进入irrlicht文件夹运行
-
-```bash
-patch -p1 < irrlicht.patch
-```
-
-也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
 ## 生成项目文件并编译
 
