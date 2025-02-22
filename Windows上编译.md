@@ -81,16 +81,6 @@ cd ..
 
 * 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
 
-### 为Irrlicht打中文补丁
-
-原版Irrlicht不支持中文复制粘贴，不支持输入法，需要打补丁
-
-所以如果你使用的不是[修改好的版本](https://github.com/mercury233/irrlicht)，可能需要进入irrlicht文件夹运行
-
-```bash
-patch -p1 < irrlicht.patch
-```
-
 ## 生成项目文件并编译
 
 安装premake5.exe并添加到PATH，或者直接放到项目文件夹，然后运行

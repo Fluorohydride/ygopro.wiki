@@ -81,16 +81,6 @@ cd ..
 
 * Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
 
-### Patch Irrlicht
-
-The [original version](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip) of Irrlicht does not support Chinese copy and paste, does not support input method
-
-So if you are **not** using this [modified version](https://github.com/mercury233/irrlicht), you may need to enter the Irrlicht folder and run
-
-```bash
-patch -p1 < irrlicht.patch
-```
-
 ## Generate project files and compile
 
 Install premake5.exe and add it to PATH, or put it directly into the project folder and run

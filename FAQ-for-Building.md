@@ -34,6 +34,6 @@ EDOPro is not fully compatible with YGOPro, please go to [Project Ignis: EDOPro]
 
 Not supported by irrlicht, help wanted
 
-### Error when applying irrlicht.patch
+### Errors saying swprintf_s is not a member of std
 
-Use dos2unix or unix2dos to change the patch file and source files to same CR/LF, or try to make the patch tool to ignore CR/LF
+The original irrlicht forcibly redefines swprintf, which needs to be removed. Additionally, the original irrlicht doesn't support input and pasting of Chinese characters. Please use the [modified version](https://github.com/mercury233/irrlicht)
