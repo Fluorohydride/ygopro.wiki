@@ -24,7 +24,7 @@ CREATE TABLE datas(
 CREATE TABLE texts(
 	id INTEGER PRIMARY KEY,
 	name TEXT,
-	desc TEXT,
+	"desc" TEXT,
 	str1 TEXT,
 	str2 TEXT,
 	str3 TEXT,
