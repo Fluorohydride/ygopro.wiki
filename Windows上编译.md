@@ -1,140 +1,173 @@
-## 准备工作
+# YGOPro Windows 编译指南
 
-### 下载
+## 1. 准备工作
 
-* YGOPro发行版
+### 1.1 所需软件
 
-  用以获取**卡片数据库和卡图**，其中数据库是必备的
+* **YGOPro发行版**
+  - 用以获取卡片数据库和卡图等资源，其中数据库是必备的
 
-* [Visual Studio](https://visualstudio.microsoft.com/zh-hans/vs/community/)
+* **[Visual Studio](https://visualstudio.microsoft.com/zh-hans/vs/community/)**
+  - 支持 Visual Studio 2015 及更高版本
+  - 安装时请勾选**使用 C++ 的桌面开发**组件
 
-  VS2015及以上版本理论上可以用，安装时选中**使用 C++ 的桌面开发**
+* **[DirectX SDK](https://www.microsoft.com/zh-cn/download/details.aspx?id=6812)**
 
-* [DirectX SDK](https://www.microsoft.com/zh-cn/download/details.aspx?id=6812)
+* **[Git for Windows](https://gitforwindows.org/)**
 
-* [git for windows](https://gitforwindows.org/)
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - 项目支持Premake和CMake两种构建系统，但Make近期无人维护，推荐使用Premake
 
-  并且拥有github账号和[SSH的key](https://docs.github.com/cn/authentication/connecting-to-github-with-ssh)
+### 1.2 依赖库
 
-* [premake5](https://github.com/premake/premake-core/releases)
+Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议手动下载各库源代码并进行静态编译。
 
-  项目有两种描述文件premake和cmake，但cmake近期无人维护
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)**
+  - 仅2.0.22版本经过充分测试，新版本可能兼容但未经验证
 
-### 依赖库
+* **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
-依赖库的安装目前在windows上没有成熟的解决方案，所以建议手工下载**源代码**并静态编译
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - 这是Irrlicht的修改版，增加了中文支持等功能
+  - 不支持原版Irrlicht
 
-* [libevent-2.0.22](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)
+* **[Lua](https://www.lua.org/download.html)**
+  - 仅支持5.3.x和5.4.x版本
 
-  只有这个版本被测试过，新的版本可能可以用
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - 仅支持0.11.22版本，且需使用其中的 `miniaudio_split` 版本
 
-* [FreeType-2.11.1](https://sourceforge.net/projects/freetype/files/freetype2/2.11.1/)
+* **[SQLite](https://www.sqlite.org/download.html)**
+  - 仅支持amalgamation版本
 
-  只有这个版本被测试过，暂时不建议使用新的版本
+## 2. 获取源代码
 
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
+### 2.1 克隆代码仓库
 
-  Irrlicht的修改版，增加了中文支持等功能，只有这个版本被测试过
+使用Git克隆代码仓库，确保包含所有子模块：
 
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  不支持5.2及更早的版本
-
-* [SQLite3](https://www.sqlite.org/download.html)
-
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
-
-  非开源，下载32位版，可在premake5.lua中修改`USE_IRRKLANG`来禁用，结果就是没有声音
-
-### 下载代码库
-
-使用`git clone`即可，clone时加`--recursive`来同时克隆子模块，或者完成后运行`git submodule update --init`
-
-clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹checkout到master分支
-
-具体命令：
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+# 完整克隆代码及子模块（推荐方式）
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# 或分步操作
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# 切换子模块到正确分支
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
 
-### 安装依赖库
+### 2.2 安装依赖库
 
-* 将下载的libevent解压到项目文件夹，重命名为`event`
+将下载的所有依赖库解压至项目根目录，并按照以下规则命名：
 
-* 将下载的freetype解压到项目文件夹，重命名为`freetype`
+* **libevent** → 重命名为 `event`
+* **Freetype** → 重命名为 `freetype`
+* **Irrlicht** → 重命名为 `irrlicht`
+* **Lua** → 重命名为 `lua`
+* **miniaudio** → 重命名为 `miniaudio`
+  - 将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到 `miniaudio` 文件夹替换原文件
+* **SQLite** → 重命名为 `sqlite3`（注意名称末尾有3）
 
-* 将下载的irrlicht解压到项目文件夹，重命名为`irrlicht`
+### 2.3 复制描述文件
 
-* 将下载的irrKlang解压到项目文件夹，重命名为`irrKlang`
+* 将premake文件夹内所有子文件夹复制到项目根目录
+  - 这些文件夹包含了编译各个依赖库所需的premake描述文件
+* 将resource文件夹内所有子文件夹复制到项目根目录
 
-* 将下载的lua解压到项目文件夹，重命名为`lua`
+## 3. 生成项目并编译
 
-* 将下载的sqlite解压到项目文件夹，重命名为`sqlite3`（**注意有个3**）
+### 3.1 生成项目文件
 
-* 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
+安装premake5.exe并添加到PATH环境变量，或直接放到项目根目录，然后运行：
 
-## 生成项目文件并编译
+```bash
+premake5 vs2022 --no-miniaudio-support-opus-vorbis
+```
 
-安装premake5.exe并添加到PATH，或者直接放到项目文件夹，然后运行
+这将在build文件夹中生成Visual Studio解决方案文件(YGOPro.sln)。
+
+### 3.2 目录结构
+
+配置成功后，项目目录结构大致如下（部分文件省略）：
 
 ```
-premake5 vs2022
-```
-
-就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
-
-此时目录结构省略多余文件后应该看起来是这样：
-```
-├─bin
 ├─build
-├─cmake
 ├─event
 │  └─include
 ├─freetype
 │  ├─include
 │  └─src
 ├─gframe
-├─irrKlang
-│  ├─bin
-│  ├─include
-│  └─lib
 ├─irrlicht
 │  ├─include
 │  └─source
 │      └─Irrlicht
 ├─lua
 │  └─src
+├─miniaudio
 ├─ocgcore
-├─premake
 ├─script
 ├─sound
 ├─sqlite3
 └─textures
 ```
 
-## 调试运行
+### 3.3 编译项目
 
-从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹复制到项目根目录
+在Visual Studio中打开 `YGOPro.sln`，选择 `Release` 或 `Debug` 模式，然后生成解决方案。
 
-把irrklang的3个dll从`irrklang\bin\win32-visualStudio`复制到项目根目录
+编译完成后，生成的可执行文件位于 `bin/release` 或 `bin/debug` 目录下。
 
-然后将`bin\release`或`bin\debug`里生成的`ygopro.exe`复制到项目根目录即可运行
+## 4. 运行与调试
 
-也可以在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
+### 4.1 基本运行
 
-### 使用irrKlang pro
+1. 从YGOPro发行版中复制以下文件到项目根目录：
+   - `cards.cdb`
+   - `pics` 文件夹
+   - `deck` 文件夹
 
-irrKlang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
+2. 将编译生成的 `YGOPro.exe` 复制到项目根目录
 
-如果一定要用pro版，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
+3. 运行 `YGOPro.exe`
 
-但在VS中调试时要用免费版的lib，pro版的lib不支持调试
+### 4.2 使用Visual Studio调试
 
+在Visual Studio中可以设置工作目录为你的YGOPro目录，以便直接调试。
+
+## 5. 高级功能
+
+### 5.1 支持OGG格式音频
+
+额外安装以下4个库：
+
+* **[ogg](https://github.com/xiph/ogg/releases)**
+
+* **[opus](https://github.com/xiph/opus/releases)**
+
+* **[opusfile](https://github.com/xiph/opusfile/releases)**
+
+* **[vorbis](https://github.com/xiph/vorbis/releases)**
+
+将这些库分别放在 `miniaudio/external` 文件夹下，并重命名为 `ogg`, `opus`, `opusfile`, `vorbis`。
+
+然后在运行 `premake5` 时去掉 `--no-miniaudio-support-opus-vorbis` 参数即可。
+
+### 5.2 支持Windows XP
+
+使用premake5生成项目文件时，添加 `--winxp-support` 参数即可。
+
+注意：需使用Visual Studio 2019或更早版本，并安装v141的XP支持组件。目前Visual Studio 2022虽能安装v141的XP支持并编译，但运行时会报错，无法使用。
+
+## 6. 常见问题
+
+见 [编译常见问题](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)

@@ -1,139 +1,173 @@
-## Preparation
+# YGOPro Windows Compilation Guide
 
-### Download
+## 1. Preparation
 
-* YGOPro distribution
+### 1.1 Required Software
 
-  It is used to obtain **cards database and pictures**, in which database is necessary
+* **YGOPro distribution**
+  - Used to obtain card database and card images, the database is essential
 
-* [Visual Studio](https://visualstudio.microsoft.com/vs/community/)
+* **[Visual Studio](https://visualstudio.microsoft.com/vs/community/)**
+  - Supports Visual Studio 2015 and higher versions
+  - When installing, please check the **Desktop development with C++** component
 
-  VS2015 and above versions can be used theoretically. During installation, select **Desktop development with C++**
+* **[DirectX SDK](https://www.microsoft.com/download/details.aspx?id=6812)**
 
-* [DirectX SDK](https://www.microsoft.com/en-US/download/details.aspx?id=6812)
+* **[Git for Windows](https://gitforwindows.org/)**
 
-* [git for windows](https://gitforwindows.org/)
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended
 
-  And have GitHub account and [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+### 1.2 Dependencies
 
-* [premake5](https://github.com/premake/premake-core/releases)
+Currently, there is no well-established automated solution for installing dependencies on Windows platform. It is recommended to manually download the source code of each library and compile them statically.
 
-  There are two kinds of project description files, premake and cmake, but cmake has not been maintained recently
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)**
+  - Only version 2.0.22 has been thoroughly tested, newer versions may be compatible but have not been verified
 
-### Dependency Libraries
+* **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
-At present, there is no mature solution for the installation of dependency library on windows, so it is recommended to download **source code** manually and compile statically
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - This is a modified version of Irrlicht with added Chinese support and other features
+  - The original Irrlicht is not supported
 
-* [libevent-2.0.22](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)
+* **[Lua](https://www.lua.org/download.html)**
+  - Only versions 5.3.x and 5.4.x are supported
 
-  Only this version has been tested, and the new version may work
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - Only version 0.11.22 is supported, and you need to use the `miniaudio_split` version from it
 
-* [FreeType-2.11.1](https://sourceforge.net/projects/freetype/files/freetype2/2.11.1/)
+* **[SQLite](https://www.sqlite.org/download.html)**
+  - Only the amalgamation version is supported
 
-  Only this version has been tested. It is not recommended to use the new version for the time being
+## 2. Getting the Source Code
 
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
+### 2.1 Clone the Repository
 
-  A fork of Irrlicht, patched with Chinese support, only this version has been tested
+Use Git to clone the repository, making sure to include all submodules:
 
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  Versions 5.2 and earlier are not supported
-
-* [SQLite3](https://www.sqlite.org/download.html)
-
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
-
-  Non open source, download the 32-bit version, can be disabled by changing `USE_IRRKLANG` in premake5.lua, the result is no sound
-
-### Download repo
-
-Just use `git clone`, and add `--recursive` to clone sub modules at the same time, or run `git submodule update --init` after completion
-
-After cloning is finished, enter the `ocgcore` and `script` sub-module dirs and `checkout` to `master` branch.
-
-Commands:
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+# Complete clone of code and submodules (recommended)
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# Or step by step
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# Switch submodules to the correct branch
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
 
-### Install Dependency Libraries
+### 2.2 Install Dependencies
 
-* Unzip the downloaded libevent to the project folder and rename it to `event`
+Extract all downloaded dependency libraries to the project root directory and rename them according to the following rules:
 
-* Unzip the downloaded freetype to the project folder and rename it to `freetype`
+* **libevent** → Rename to `event`
+* **Freetype** → Rename to `freetype`
+* **Irrlicht** → Rename to `irrlicht`
+* **Lua** → Rename to `lua`
+* **miniaudio** → Rename to `miniaudio`
+  - Copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder to replace the original files
+* **SQLite** → Rename to `sqlite3` (note that there is a 3 at the end of the name)
 
-* Unzip the downloaded irrlicht to the project folder and rename it to `irrlicht`
+### 2.3 Copy Description Files
 
-* Unzip the downloaded irrKlang to the project folder and rename it to `irrKlang`
+* Copy all subfolders in the premake folder to the project root directory
+  - These folders contain the premake description files needed to compile each dependency library
+* Copy all subfolders in the resource folder to the project root directory
 
-* Unzip the downloaded lua to the project folder and rename it to `lua`
+## 3. Generate Project and Compile
 
-* Unzip the downloaded sqlite3 to the project folder and rename it to `sqlite3` (**There is a "3"**)
+### 3.1 Generate Project Files
 
-* Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
+Install premake5.exe and add it to the PATH environment variable, or place it directly in the project root directory, then run:
 
-## Generate project files and compile
+```bash
+premake5 vs2022 --no-miniaudio-support-opus-vorbis
+```
 
-Install premake5.exe and add it to PATH, or put it directly into the project folder and run
+This will generate a Visual Studio solution file (YGOPro.sln) in the build folder.
+
+### 3.2 Directory Structure
+
+After successful configuration, the project directory structure should look like this (some files omitted):
 
 ```
-premake5 vs2022
-```
-
-Then you can use VS to open the YGOPro.sln file in the build folder and compile
-
-At this time, the directory structure should look like this after omitting redundant files:
-```
-├─bin
 ├─build
-├─cmake
 ├─event
 │  └─include
 ├─freetype
 │  ├─include
 │  └─src
 ├─gframe
-├─irrKlang
-│  ├─bin
-│  ├─include
-│  └─lib
 ├─irrlicht
 │  ├─include
 │  └─source
 │      └─Irrlicht
 ├─lua
 │  └─src
+├─miniaudio
 ├─ocgcore
-├─premake
 ├─script
 ├─sound
 ├─sqlite3
 └─textures
 ```
 
-## Run and Debug
+### 3.3 Compile the Project
 
-Copy `cards.cdb` and the `pics` folder, the `deck` folder and the `replay` folder from the distribution to the project root directory
+Open `YGOPro.sln` in Visual Studio, select `Release` or `Debug` mode, then build the solution.
 
-Copy the 3 DLL of irrklang from `irrklang\bin\win32-visualStudio` to the project root directory
+After compilation, the generated executable will be located in the `bin/release` or `bin/debug` directory.
 
-Then copy `ygopro.exe` generated in `bin\release` or `bin\debug` to the project root directory to run
+## 4. Running and Debugging
 
-You can also specify the working directory in VS as the YGOPro directory you are using for direct debugging
+### 4.1 Basic Running
 
-### Using irrKlang pro
+1. Copy the following files from the YGOPro distribution to the project root directory:
+   - `cards.cdb`
+   - `pics` folder
+   - `deck` folder
 
-Irrklang is a commercial software, but all its features are free, but the free version must be released with DLL and cannot be statically compiled, so it is not necessary to use its pro version
+2. Copy the compiled `YGOPro.exe` to the project root directory
 
-If you must use pro version, after purchase, you can compile ikpMP3 in plugins together. The specific process is omitted
+3. Run `YGOPro.exe`
 
-But in VS debugging, you need to use the free version of lib, and the pro version of lib does not support debugging
+### 4.2 Debug with Visual Studio
+
+In Visual Studio, you can set the working directory to your YGOPro directory for direct debugging.
+
+## 5. Advanced Features
+
+### 5.1 Support for OGG Format Audio
+
+Install the following 4 additional libraries:
+
+* **[ogg](https://github.com/xiph/ogg/releases)**
+
+* **[opus](https://github.com/xiph/opus/releases)**
+
+* **[opusfile](https://github.com/xiph/opusfile/releases)**
+
+* **[vorbis](https://github.com/xiph/vorbis/releases)**
+
+Place these libraries in the `miniaudio/external` folder and rename them to `ogg`, `opus`, `opusfile`, `vorbis` respectively.
+
+Then run `premake5` without the `--no-miniaudio-support-opus-vorbis` parameter.
+
+### 5.2 Support for Windows XP
+
+When generating project files with premake5, add the `--winxp-support` parameter.
+
+Note: You need to use Visual Studio 2019 or earlier versions, and install the XP support component for v141. Although Visual Studio 2022 can install the XP support for v141 and compile, it will report errors when running and cannot be used.
+
+## 6. Common Issues
+
+See [FAQ for Building](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)

@@ -1,107 +1,141 @@
-## Preparation
+# YGOPro Ubuntu Compilation Guide
 
-### Download
+## 1. Preparation
 
-* YGOPro distribution
+### 1.1 Required Software
 
-  It is used to obtain **cards database and pictures**, in which database is necessary
+* **YGOPro distribution**
+  - Used to obtain card database and card images, the database is essential
 
-* git
+* **Git**
 
-  And have GitHub account and [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+* **build-essential**
 
-* [premake5](https://github.com/premake/premake-core/releases)
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended
 
-  There are two kinds of project description files, premake and cmake, but cmake has not been maintained recently
+### 1.2 Dependencies
 
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
+Install the following system dependencies via APT:
 
-  Download the 64-bit version, can be disabled by changing `USE_IRRKLANG` in premake5.lua, the result is no sound
-
-### Dependency Libraries
-
-Install via apt:
-
-* libevent-dev
-* libfreetype6-dev
-* libgl1-mesa-dev
-* libglu1-mesa-dev
-* libsqlite3-dev
-* libxxf86vm-dev
-
-The following two dependency libraries need their **source codes** to be manually downloaded and statically compiled
-
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
-
-  Only this version has been tested
-
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  Versions 5.2 and earlier are not supported, must be built with C++, not C
-
-### Download repo
-
-Just use `git clone`, and add `--recursive` to clone sub modules at the same time, or run `git submodule update --init` after completion
-
-After cloning is finished, enter the `ocgcore` and `script` sub-module dirs and `checkout` to `master` branch.
-
-Commands:
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+```
+
+Dependencies that need to be manually downloaded (source code) and statically compiled:
+
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - This is a modified version of Irrlicht with added Chinese support and other features
+  - The original Irrlicht is not supported
+
+* **[Lua](https://www.lua.org/download.html)**
+  - Only versions 5.3.x and 5.4.x are supported
+  - Needs to be compiled with C++ instead of the default C compiler, so static compilation is required
+
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - Due to project specifics, it cannot be installed through APT or other package managers, static compilation is required
+  - Only version 0.11.22 is supported, and you need to use the `miniaudio_split` version from it
+
+## 2. Getting the Source Code
+
+### 2.1 Clone the Repository
+
+Use Git to clone the repository, making sure to include all submodules:
+
+```bash
+# Complete clone of code and submodules (recommended)
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# Or step by step
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# Switch submodules to the correct branch
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
-### Install Dependency Libraries
 
-* Unzip the downloaded irrlicht to the project folder and rename it to `irrlicht`
+### 2.2 Install Dependencies
 
-* Unzip the downloaded irrKlang to the project folder and rename it to `irrklang` (**"k" is lowercase**)
+* Extract the downloaded Irrlicht to the project root directory and rename it to `irrlicht`
+* Extract the downloaded Lua to the project root directory and rename it to `lua`
+* Download miniaudio, and copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder in the project root directory (please create this folder manually)
 
-* Unzip the downloaded lua to the project folder and rename it to `lua`
+### 2.3 Copy Description Files
 
-* Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
-
-## Generate project files and compile
-
-Extract premake5 executable directly into the project folder and run
+Copy all subfolders in the premake folder to the project root directory. These folders contain the premake description files needed to compile each dependency library.
 
 ```bash
+cp -r premake/* .
+```
+
+## 3. Generate Project and Compile
+
+### 3.1 Generate Project Files
+
+Download the premake5 executable, give it execution permissions and run:
+
+```bash
+chmod +x premake5
 ./premake5 gmake
 ```
 
-Then you can enter the build dir and `make`
+This will generate a Makefile in the build folder.
 
-At this time, the directory structure should look like this after omitting redundant files:
+### 3.2 Directory Structure
+
+After successful configuration, the project directory structure should look like this (some files omitted):
+
 ```
-├── bin
 ├── build
-├── cmake
 ├── gframe
-├── irrklang
-│   ├── bin
-│   └── include
 ├── irrlicht
-│   ├── include
-│   └── source
-│       └── Irrlicht
+│   ├── include
+│   └── source
+│       └── Irrlicht
 ├── lua
-│   └── src
-├── obj
+│   └── src
+├── miniaudio
 ├── ocgcore
-├── premake
 ├── script
 ├── sound
 └── textures
 ```
 
-## Run and Debug
+### 3.3 Compile the Project
 
-`ln` `cards.cdb` and `pics` dir and `deck` dir and `replay` dir to the project folder
+From the project root directory, run:
 
-And `ln` the `ygopro` executable in `bin\release` or `bin\debug` to the project folder and run it
+```bash
+cd build
+make config=release # or make config=debug
+```
+
+After compilation, the generated executable will be located in the `bin/release` or `bin/debug` directory.
+
+## 4. Running and Debugging
+
+### 4.1 Basic Running
+
+1. Copy the following files from the YGOPro distribution to the project root directory:
+   - `cards.cdb`
+   - `pics` folder
+   - `deck` folder
+
+2. Create a symbolic link for easier execution:
+    ```bash
+    ln -s bin/release/YGOPro ./ygopro
+    # or ln -s bin/debug/YGOPro ./ygopro
+    ```
+
+3. Run `./ygopro`
+
+## 5. Common Issues
+
+See [FAQ for Building](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)

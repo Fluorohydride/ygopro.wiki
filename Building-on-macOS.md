@@ -1,143 +1,171 @@
-Note: experimental, HELP WANTED
+# YGOPro macOS Compilation Guide
 
-The author has no intention of delving into the specific development process of macOS, so he only roughly ran through the compilation steps
+> Note: macOS compilation support is still experimental, contributions to improve it are welcome.
 
-***
-## Preparation
+## 1. Preparation
 
-### Download
+### 1.1 Required Software
 
-* YGOPro distribution
+* **YGOPro distribution**
+  - Used to obtain card database and card images, the database is essential
 
-  It is used to obtain **cards database and pictures and app**, in which database and app are necessary
+* **Git**
 
-* git
+* **Homebrew**
 
-  And have GitHub account and [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+* **Xcode**
 
-* homebrew
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended
 
-* Xcode
+### 1.2 Dependencies
 
-* [premake5](https://github.com/premake/premake-core/releases)
+Install the following dependencies via Homebrew:
 
-  There are two kinds of project description files, premake and cmake, but cmake has not been maintained recently
-
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
-
-  Download the 64-bit version, can be disabled by changing `USE_IRRKLANG` in premake5.lua, the result is no sound
-
-### Dependency Libraries
-
-Install via brew:
-
-* freetype
-* libevent
-* libx11
-* sqlite
-* zlib
-* gpatch
-
-The following two dependency libraries need their **source codes** to be manually downloaded and statically compiled
-
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
-
-  Only this version has been tested
-
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  Versions 5.2 and earlier are not supported, must be built with C++, not C
-
-### Download repo
-
-Just use `git clone`, and add `--recursive` to clone sub modules at the same time, or run `git submodule update --init` after completion
-
-After cloning is finished, enter the `ocgcore` and `script` sub-module dirs and `checkout` to `master` branch.
-
-Commands:
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+brew install premake freetype libevent libx11 sqlite zlib
+```
+
+Dependencies that need to be manually downloaded (source code) and statically compiled:
+
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - This is a modified version of Irrlicht with added Chinese support and other features
+  - The original Irrlicht is not supported
+
+* **[Lua](https://www.lua.org/download.html)**
+  - Only versions 5.3.x and 5.4.x are supported
+  - Needs to be compiled with C++ instead of the default C compiler, so static compilation is required
+
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - Due to project specifics, it cannot be installed through Homebrew or other package managers, static compilation is required
+  - Only version 0.11.22 is supported, and you need to use the `miniaudio_split` version from it
+
+## 2. Getting the Source Code
+
+### 2.1 Clone the Repository
+
+Use Git to clone the repository, making sure to include all submodules:
+
+```bash
+# Complete clone of code and submodules (recommended)
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# Or step by step
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# Switch submodules to the correct branch
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
 
-### Install Dependency Libraries
+### 2.2 Install Dependencies
 
-* Unzip the downloaded irrlicht to the project folder and rename it to `irrlicht`
+* Extract the downloaded Irrlicht to the project root directory and rename it to `irrlicht`
+* Extract the downloaded Lua to the project root directory and rename it to `lua`
+* Download miniaudio, and copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder in the project root directory (please create this folder manually)
 
-* Unzip the downloaded irrKlang to the project folder and rename it to `irrklang` (**"k" is lowercase**)
+### 2.3 Copy Description Files
 
-* Unzip the downloaded lua to the project folder and rename it to `lua`
-
-* Copy all folders in the premake folder to the project folder, which contains the premake description files of each dependent library, which can be modified and improved by yourself
-
-```bash
-cp -r ./premake/irrlicht .
-cp -r ./premake/lua .
-```
-
-### Install the dylib of irrKlang to system
+Copy all subfolders in the premake folder to the project root directory. These folders contain the premake description files needed to compile each dependency library.
 
 ```bash
-cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
+cp -r premake/* .
 ```
 
-### Compile irrlicht and install to system
+## 3. Generate Project and Compile
+
+### 3.1 Generate Project Files
+
+Use Premake to generate makefile:
 
 ```bash
-cd irrlicht
-cp -r include /usr/local/include/irrlicht
-cd source/Irrlicht/MacOSX
-xcodebuild -project MacOSX.xcodeproj
-cp build/Release/libIrrlicht.a /usr/local/lib/
-cd ../../../..
+premake5 gmake
 ```
-## Generate project files and compile
 
-Extract premake5 executable directly into the project folder and run
+If you are compiling on Apple Silicon, since Homebrew installs dependency libraries in a non-standard directory, you need to use the following command instead:
 
 ```bash
-./premake5 gmake --cc=clang
+DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake
 ```
 
-Then you can enter the build dir and `make`
+### 3.2 Directory Structure
 
-At this time, the directory structure should look like this after omitting redundant files:
+After successful configuration, the project directory structure should look like this (some files omitted):
+
 ```
-├── bin
 ├── build
-├── cmake
 ├── gframe
-├── irrklang
-│   └── include
 ├── irrlicht
-│   └── include
+│   ├── include
+│   └── source
+│       └── Irrlicht
 ├── lua
 │   └── src
-├── obj
+├── miniaudio
 ├── ocgcore
-├── premake
 ├── script
 ├── sound
 └── textures
 ```
 
-## Run and Debug
+### 3.3 Compile the Project
 
-`ln` `cards.cdb` and `pics` dir and `deck` dir and `replay` dir to the project folder
+Go to the build directory and execute the make command:
 
-Copy a `ygopro.app` from a working distribution, replace the executable with the file we built
-
+```bash
+cd build
+make config=release # or make config=debug
 ```
-cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro
-```
 
-Then you can click on `ygopro.app` to run, or `./ygopro.app/Contents/MacOS/ygopro`
+After compilation, the generated executable will be located in the `bin/release` or `bin/debug` directory.
 
-_(TODO: Generate a normal package and put the static files inside the .app like other software on macOS, not outside)_
+## 4. Running and Debugging
+
+### 4.1 Basic Running
+
+1. Copy the following files from the YGOPro distribution to the project root directory:
+   - `cards.cdb`
+   - `pics` folder
+   - `deck` folder
+
+2. Create a symbolic link for easier execution:
+    ```bash
+    ln -s bin/release/YGOPro.app ./ygopro
+    # or ln -s bin/debug/YGOPro.app ./ygopro
+    ```
+
+3. Run `./ygopro`
+
+### 4.2 Using App Bundle
+
+1. Generate the App bundle
+
+    ```bash
+    mkdir -p ygopro.app/Contents/MacOS
+    cp ./bin/release/YGOPro.app ./ygopro.app/Contents/MacOS/ygopro
+    ```
+
+2. Run the program
+
+    ```bash
+    ./ygopro.app/Contents/MacOS/ygopro
+    ```
+
+    Or double-click `ygopro.app` from Finder to run it.
+
+    The program will automatically determine its location and choose the correct working directory.
+
+    Since the App bundle is unsigned, the first time you run it, you may get a warning saying "Cannot be opened because it is from an unidentified developer." You need to allow it in System Settings.
+
+> TODO: Currently, the program does not work like other macOS applications. Database, card images, and other resource files should be placed in the `Contents/Resources` directory, and configuration and deck files should be placed in the user's directory.
+
+## 5. Common Issues
+
+See [FAQ for Building](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)

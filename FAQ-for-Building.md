@@ -1,39 +1,41 @@
-### Flash and exit while running
+### Program Closes Immediately After Startup
 
-Make sure the executable is in the project folder. Check the error.log, copy missing database file, or fix missing font by changing the system.conf
+Please run the program from the project root directory and check the `error.log` file.
+- If the database file (`cards.cdb`) is not found, please obtain and copy it from any YGOPro release.
+- If fonts are not found, rename two TTF/TTC/OTF font files to textFont and numFont and place them in the fonts directory in the project root, or manually specify font paths by modifying the `system.conf` configuration file.
 
-### SSH error when cloning
+### SSH Errors When Cloning Repository
 
-Find the method of setting SSH key by yourself, or manually change the sub modules to HTTPS protocol, or download them manually
+Please refer to the [official documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) for setting up SSH keys, or use HTTPS protocol to clone the repository, or directly download the source code as a zip file.
 
-### DirectX SDK related errors
+### DirectX SDK Related Errors
 
-After installing the DirectX SDK, you may need to restart the computer to make the PATH take effect
+After installing the DirectX SDK, restart your computer to ensure the PATH environment variable is properly applied.
 
-### Errors saying _inflate_copyright defined
+### _inflate_copyright and Other Symbol Redefinition Errors
 
-Problem in freetype 2.12.0, use 2.11.1 instead
+Freetype version 2.12.0 has compatibility issues; it is recommended to use version 2.11.1 or higher.
 
-### Tons of lua functions can't be linked
+### swprintf_s is Not a Member of std Namespace
 
-lua must be compiled with C++, can't be compiled with C, but most of the pre-build binaries of lua are built with C
+The original Irrlicht engine forcibly redefines the `swprintf` function, which needs to be removed. Additionally, the original Irrlicht does not support Chinese input and paste functionality. Please use the [modified Irrlicht](https://github.com/mercury233/irrlicht).
 
-### Can't find irrklang.dll
+### Missing Header Files or Library Files
 
-Copy the 3 DLL from irrklang\bin\win32-visualStudio to YGOPro dir
+Some package managers may place these files in different directories. During the Premake step, you can manually specify the paths to header and library files via parameters. Please refer to the `premake5.lua` file for details.
 
-### Can't open in WinXP
+### Multiple Lua Function Linking Failures
 
-Use v141_xp in VS
+This project uses C++, and the Lua library must also be compiled with a C++ compiler, not a C compiler. Many pre-compiled Lua libraries are built with C compilers and are therefore not suitable for this project.
 
-### I'm using EDOPro
+### Chinese Input Method Not Working on Linux
 
-EDOPro is not fully compatible with YGOPro, please go to [Project Ignis: EDOPro](https://github.com/edo9300/edopro)
+The Irrlicht engine does not support this feature. We welcome community contributions to solve this issue.
 
-### Can't use IME in linux
+### Issues with Generating Project Files Using CMake
 
-Not supported by irrlicht, help wanted
+Currently, CMake support is stalled. It is recommended to use Premake for building.
 
-### Errors saying swprintf_s is not a member of std
+### About EDOPro
 
-The original irrlicht forcibly redefines swprintf, which needs to be removed. Additionally, the original irrlicht doesn't support input and pasting of Chinese characters. Please use the [modified version](https://github.com/mercury233/irrlicht)
+EDOPro is not fully compatible with YGOPro. For more details, please refer to [EDOPro's official project page](https://github.com/edo9300/edopro).

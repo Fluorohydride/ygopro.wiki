@@ -1,108 +1,141 @@
-## 准备工作
+# YGOPro Ubuntu 编译指南
 
-### 下载
+## 1. 准备工作
 
-* YGOPro发行版
+### 1.1 所需软件
 
-  用以获取**卡片数据库和卡图**，其中数据库是必备的
+* **YGOPro发行版**
+  - 用以获取卡片数据库和卡图等资源，其中数据库是必备的
 
-* git
+* **Git**
 
-  并且拥有github账号和[SSH的key](https://docs.github.com/cn/authentication/connecting-to-github-with-ssh)
+* **build-essential**
 
-* [premake5](https://github.com/premake/premake-core/releases)
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
 
-  项目有两种描述文件premake和cmake，但cmake近期无人维护
+### 1.2 依赖库
 
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
+通过apt安装以下系统依赖库：
 
-  下载64位版，可在premake5.lua中修改`USE_IRRKLANG`来禁用，结果就是没有声音
-
-### 依赖库
-
-通过apt安装：
-
-* libevent-dev
-* libfreetype6-dev
-* libgl1-mesa-dev
-* libglu1-mesa-dev
-* libsqlite3-dev
-* libxxf86vm-dev
-
-以下两个依赖库需要手工下载**源代码**并静态编译
-
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
-
-  只有这个版本被测试过
-
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  不支持5.2及更早的版本，需要C++编译而不是默认的C编译，所以在此静态编译
-
-### 下载代码库
-
-使用`git clone`即可，clone时加`--recursive`来同时克隆子模块，或者完成后运行`git submodule update --init`
-
-clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹checkout到master分支
-
-具体命令：
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+```
+
+需要手动下载源代码并静态编译的依赖库：
+
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - 这是Irrlicht的修改版，增加了中文支持等功能
+  - 不支持原版Irrlicht
+
+* **[Lua](https://www.lua.org/download.html)**
+  - 仅支持5.3.x和5.4.x版本
+  - 需要使用C++编译而非默认的C编译，因此需要静态编译
+
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - 因项目特点，无法通过APT等包管理器安装，需要静态编译
+  - 仅支持0.11.22版本，且需使用其中的 `miniaudio_split` 版本
+
+## 2. 获取源代码
+
+### 2.1 克隆代码仓库
+
+使用Git克隆代码仓库，确保包含所有子模块：
+
+```bash
+# 完整克隆代码及子模块（推荐方式）
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# 或分步操作
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# 切换子模块到正确分支
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
 
-### 安装依赖库
+### 2.2 安装依赖库
 
-* 将下载的irrlicht解压到项目文件夹，重命名为`irrlicht`
+* 将下载的Irrlicht解压到项目根目录，并重命名为 `irrlicht`
+* 将下载的Lua解压到项目根目录，并重命名为 `lua`
+* 下载miniaudio，并将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到项目根目录中的 `miniaudio` 文件夹（请手动创建）
 
-* 将下载的irrKlang解压到项目文件夹，重命名为`irrklang`（**注意k是小写**）
+### 2.3 复制描述文件
 
-* 将下载的lua解压到项目文件夹，重命名为`lua`
-
-* 将premake文件夹内`irrlicht`和`lua`文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
-
-## 生成项目文件并编译
-
-解压premake5程序放到项目文件夹，然后运行
+将premake文件夹内所有子文件夹复制到项目根目录，这些文件夹包含了编译各个依赖库所需的premake描述文件。
 
 ```bash
+cp -r premake/* .
+```
+
+## 3. 生成项目并编译
+
+### 3.1 生成项目文件
+
+下载premake5可执行文件，给予执行权限并运行：
+
+```bash
+chmod +x premake5
 ./premake5 gmake
 ```
 
-就可以进入build文件夹并`make`了
+这将在build文件夹中生成Makefile。
 
-此时目录结构省略多余文件后应该看起来是这样：
+### 3.2 目录结构
+
+配置成功后，项目目录结构大致如下（部分文件省略）：
+
 ```
-├── bin
 ├── build
-├── cmake
 ├── gframe
-├── irrklang
-│   ├── bin
-│   └── include
 ├── irrlicht
-│   ├── include
-│   └── source
-│       └── Irrlicht
+│   ├── include
+│   └── source
+│       └── Irrlicht
 ├── lua
-│   └── src
-├── obj
+│   └── src
+├── miniaudio
 ├── ocgcore
-├── premake
 ├── script
 ├── sound
 └── textures
 ```
 
-## 调试运行
+### 3.3 编译项目
 
-从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
+在项目根目录运行：
 
-然后将`bin\release`或`bin\debug`里生成的`ygopro`程序`ln`到项目根目录即可运行
+```bash
+cd build
+make config=release # 或 make config=debug
+```
+
+编译完成后，生成的可执行文件位于 `bin/release` 或 `bin/debug` 目录下。
+
+## 4. 运行与调试
+
+### 4.1 基本运行
+
+1. 从YGOPro发行版中复制以下文件到项目根目录：
+   - `cards.cdb`
+   - `pics` 文件夹
+   - `deck` 文件夹
+
+2. 建立符号链接以便于运行：
+    ```bash
+    ln -s bin/release/YGOPro ./ygopro
+    # 或 ln -s bin/debug/YGOPro ./ygopro
+    ```
+
+3. 运行 `./ygopro`
+
+## 5. 常见问题
+
+见 [编译常见问题](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)

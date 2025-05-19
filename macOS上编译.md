@@ -1,143 +1,171 @@
-注意：实验性，HELP WANTED
+# YGOPro macOS 编译指南
 
-笔者无意深究macOS的具体开发流程，所以只是粗略的跑通了编译步骤
+> 注意：macOS编译支持仍处于实验性阶段，欢迎贡献改进。
 
-***
-## 准备工作
+## 1. 准备工作
 
-### 下载
+### 1.1 所需软件
 
-* YGOPro发行版
+* **YGOPro发行版**
+  - 用以获取卡片数据库和卡图等资源，其中数据库是必备的
 
-  用以获取**卡片数据库和卡图和app**，其中数据库和app是必备的
+* **Git**
 
-* git
+* **Homebrew**
 
-  并且拥有github账号和[SSH的key](https://docs.github.com/cn/authentication/connecting-to-github-with-ssh)
+* **Xcode**
 
-* homebrew
+* **[Premake](https://github.com/premake/premake-core/releases)**
+  - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
 
-* Xcode
+### 1.2 依赖库
 
-* [premake5](https://github.com/premake/premake-core/releases)
+通过Homebrew安装以下依赖：
 
-  项目有两种描述文件premake和cmake，但cmake近期无人维护
-
-* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
-
-  下载64位版，可在premake5.lua中修改`USE_IRRKLANG`来禁用，结果就是没有声音
-
-### 依赖库
-
-通过brew安装：
-
-* freetype
-* libevent
-* libx11
-* sqlite
-* zlib
-* gpatch
-
-以下两个依赖库需要手工下载**源代码**并静态编译
-
-* [Irrlicht-1.8.5](https://github.com/mercury233/irrlicht)
-
-  只有这个版本被测试过
-
-* [Lua-5.4](https://www.lua.org/download.html)
-
-  不支持5.2及更早的版本，需要C++编译而不是默认的C编译，所以在此静态编译
-
-### 下载代码库
-
-使用`git clone`即可，clone时加`--recursive`来同时克隆子模块，或者完成后运行`git submodule update --init`
-
-clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹checkout到master分支
-
-具体命令：
 ```bash
-git clone git@github.com:Fluorohydride/ygopro.git
+brew install premake freetype libevent libx11 sqlite zlib
+```
+
+以下依赖库需要手动下载**源代码**并静态编译：
+
+* **[Irrlicht](https://github.com/mercury233/irrlicht)**
+  - 这是Irrlicht的修改版，增加了中文支持等功能
+  - 不支持原版Irrlicht
+
+* **[Lua](https://www.lua.org/download.html)**
+  - 仅支持5.3.x和5.4.x版本
+  - 需要使用C++编译而非默认的C编译，因此需要静态编译
+
+* **[miniaudio](https://github.com/mackron/miniaudio)**
+  - 因项目特点，无法通过Homebrew等包管理器安装，需要静态编译
+  - 仅支持0.11.22版本，且需使用其中的 `miniaudio_split` 版本
+
+## 2. 获取源代码
+
+### 2.1 克隆代码仓库
+
+使用Git克隆代码仓库，确保包含所有子模块：
+
+```bash
+# 完整克隆代码及子模块（推荐方式）
+git clone --recursive https://github.com/Fluorohydride/ygopro.git
+cd ygopro
+
+# 或分步操作
+git clone https://github.com/Fluorohydride/ygopro.git
 cd ygopro
 git submodule update --init
-cd ocgcore/
+
+# 切换子模块到正确分支
+cd ocgcore
 git checkout master 
 cd ..
-cd script/
+cd script
 git checkout master 
 cd ..
 ```
 
-### 安装依赖库
+### 2.2 安装依赖库
 
-* 将下载的irrlicht解压到项目文件夹，重命名为`irrlicht`
+* 将下载的Irrlicht解压到项目根目录，并重命名为 `irrlicht`
+* 将下载的Lua解压到项目根目录，并重命名为 `lua`
+* 下载miniaudio，并将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到项目根目录中的 `miniaudio` 文件夹（请手动创建）
 
-* 将下载的irrKlang解压到项目文件夹，重命名为`irrklang`（**注意k是小写**）
+### 2.3 复制描述文件
 
-* 将下载的lua解压到项目文件夹，重命名为`lua`
-
-* 将premake文件夹内`irrlicht`和`lua`文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
-
-```bash
-cp -r ./premake/irrlicht .
-cp -r ./premake/lua .
-```
-
-### 把irrKlang的dylib安装到系统
+将premake文件夹内所有子文件夹复制到项目根目录，这些文件夹包含了编译各个依赖库所需的premake描述文件。
 
 ```bash
-cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
+cp -r premake/* .
 ```
 
-### 编译irrlicht，安装到系统
+## 3. 生成项目并编译
+
+### 3.1 生成项目文件
+
+使用Premake生成makefile：
 
 ```bash
-cd irrlicht
-cp -r include /usr/local/include/irrlicht
-cd source/Irrlicht/MacOSX
-xcodebuild -project MacOSX.xcodeproj
-cp build/Release/libIrrlicht.a /usr/local/lib/
-cd ../../../..
+premake5 gmake
 ```
-## 生成项目文件并编译
 
-解压premake5程序放到项目文件夹，然后运行
+如果是在Apple Silicon上编译，因为Homebrew把依赖库安装在了非标准的目录下，需要改为使用以下命令：
 
 ```bash
-./premake5 gmake --cc=clang
+DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake
 ```
 
-就可以进入build文件夹并`make`了
+### 3.2 目录结构
 
-此时目录结构省略多余文件后应该看起来是这样：
+配置成功后，项目目录结构大致如下（部分文件省略）：
+
 ```
-├── bin
 ├── build
-├── cmake
 ├── gframe
-├── irrklang
-│   └── include
 ├── irrlicht
-│   └── include
+│   ├── include
+│   └── source
+│       └── Irrlicht
 ├── lua
 │   └── src
-├── obj
+├── miniaudio
 ├── ocgcore
-├── premake
 ├── script
 ├── sound
 └── textures
 ```
 
-## 调试运行
+### 3.3 编译项目
 
-从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
+进入build目录并执行make命令：
 
-复制一个从其他地方下载的`ygopro.app`到项目根目录，把我们编译的主程序替换进去
-
+```bash
+cd build
+make config=release # 或 make config=debug
 ```
-cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro
-```
 
-然后可以双击`ygopro.app`的图标运行，或者 `./ygopro.app/Contents/MacOS/ygopro`运行
+编译完成后，生成的可执行文件位于 `bin/release` 或 `bin/debug` 目录下。
 
-_（TODO：生成个正常的包，像macOS上其他软件一样把静态文件都放到.app里面而不是外面）_
+## 4. 运行与调试
+
+### 4.1 基本运行
+
+1. 从YGOPro发行版中复制以下文件到项目根目录：
+   - `cards.cdb`
+   - `pics` 文件夹
+   - `deck` 文件夹
+
+2. 建立符号链接以便于运行：
+    ```bash
+    ln -s bin/release/YGOPro.app ./ygopro
+    # 或 ln -s bin/debug/YGOPro.app ./ygopro
+    ```
+
+3. 运行 `./ygopro`
+
+### 4.2 使用App包
+
+1. 生成App包
+
+    ```bash
+    mkdir -p ygopro.app/Contents/MacOS
+    cp ./bin/release/YGOPro.app ./ygopro.app/Contents/MacOS/ygopro
+    ```
+
+2. 运行程序
+
+    ```bash
+    ./ygopro.app/Contents/MacOS/ygopro
+    ```
+
+    或者从访达中双击 `ygopro.app` 运行。
+
+    程序会自动判断所在路径，选择正确的工作目录。
+
+    因为App包未签名，第一次运行时可能会提示“无法打开，因为它来自身份不明的开发者”，需在系统设置中允许打开。
+
+> TODO: 目前程序工作方式并不像其他macOS应用那样。应把数据库和卡图等资源文件放到 `Contents/Resources` 目录下，把配置和卡组等文件放到用户目录下。
+
+## 5. 常见问题
+
+见 [编译常见问题](https://github.com/Fluorohydride/ygopro/wiki/%E7%BC%96%E8%AF%91%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
