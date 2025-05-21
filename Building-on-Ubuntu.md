@@ -16,10 +16,11 @@
 
 ### 1.2 Dependencies
 
-Install the following system dependencies via APT:
+Install the following system dependencies via APT:├── lua
+│   └── src
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev liblua5.4-dev
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:
@@ -27,10 +28,6 @@ Dependencies that need to be manually downloaded (source code) and statically co
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - This is a modified version of Irrlicht with added Chinese support and other features
   - The original Irrlicht is not supported
-
-* **[Lua](https://www.lua.org/download.html)**
-  - Only versions 5.3.x and 5.4.x are supported
-  - Needs to be compiled with C++ instead of the default C compiler, so static compilation is required
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through APT or other package managers, static compilation is required
@@ -64,7 +61,6 @@ cd ..
 ### 2.2 Install Dependencies
 
 * Extract the downloaded Irrlicht to the project root directory and rename it to `irrlicht`
-* Extract the downloaded Lua to the project root directory and rename it to `lua`
 * Download miniaudio, and copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder in the project root directory (please create this folder manually)
 
 ### 2.3 Copy Description Files
@@ -99,8 +95,6 @@ After successful configuration, the project directory structure should look like
 │   ├── include
 │   └── source
 │       └── Irrlicht
-├── lua
-│   └── src
 ├── miniaudio
 ├── ocgcore
 ├── script

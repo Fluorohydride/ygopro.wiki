@@ -19,7 +19,7 @@
 通过apt安装以下系统依赖库：
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev liblua5.4-dev
 ```
 
 需要手动下载源代码并静态编译的依赖库：
@@ -27,10 +27,6 @@ sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev 
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - 这是Irrlicht的修改版，增加了中文支持等功能
   - 不支持原版Irrlicht
-
-* **[Lua](https://www.lua.org/download.html)**
-  - 仅支持5.3.x和5.4.x版本
-  - 需要使用C++编译而非默认的C编译，因此需要静态编译
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过APT等包管理器安装，需要静态编译
@@ -64,7 +60,6 @@ cd ..
 ### 2.2 安装依赖库
 
 * 将下载的Irrlicht解压到项目根目录，并重命名为 `irrlicht`
-* 将下载的Lua解压到项目根目录，并重命名为 `lua`
 * 下载miniaudio，并将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到项目根目录中的 `miniaudio` 文件夹（请手动创建）
 
 ### 2.3 复制描述文件
@@ -99,8 +94,6 @@ chmod +x premake5
 │   ├── include
 │   └── source
 │       └── Irrlicht
-├── lua
-│   └── src
 ├── miniaudio
 ├── ocgcore
 ├── script
