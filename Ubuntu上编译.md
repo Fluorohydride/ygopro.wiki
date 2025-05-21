@@ -78,7 +78,7 @@ cp -r premake/* .
 
 ```bash
 chmod +x premake5
-./premake5 gmake
+./premake5 gmake --lua-deb
 ```
 
 这将在build文件夹中生成Makefile。

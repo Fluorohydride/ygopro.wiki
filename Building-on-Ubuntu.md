@@ -79,7 +79,7 @@ Download the premake5 executable, give it execution permissions and run:
 
 ```bash
 chmod +x premake5
-./premake5 gmake
+./premake5 gmake --lua-deb
 ```
 
 This will generate a Makefile in the build folder.
