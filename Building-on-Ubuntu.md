@@ -30,7 +30,8 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[Lua](https://www.lua.org/download.html)**
   - Only versions 5.3.x and 5.4.x are supported
-  - Needs to be compiled with C++ instead of the default C compiler, so static compilation is required
+  - Needs to be compiled with C++ instead of the default C compiler, so static compilation is suggested
+  - On Ubuntu, you can also install `liblua5.4-dev` via APT, but you need to manually specify the library name and header file path when generating project files
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through APT or other package managers, static compilation is required
@@ -84,6 +85,12 @@ Download the premake5 executable, give it execution permissions and run:
 ```bash
 chmod +x premake5
 ./premake5 gmake
+```
+
+If you have installed Lua via APT, use the following command instead:
+
+```bash
+./premake5 gmake --no-build-lua --lua-lib-name="lua5.4-c++" --lua-include-dir="/usr/include/lua5.4/" 
 ```
 
 This will generate a Makefile in the build folder.

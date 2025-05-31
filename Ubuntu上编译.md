@@ -30,7 +30,8 @@ sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev 
 
 * **[Lua](https://www.lua.org/download.html)**
   - 仅支持5.3.x和5.4.x版本
-  - 需要使用C++编译而非默认的C编译，因此需要静态编译
+  - 需要使用C++编译而非默认的C编译，因此建议静态编译
+  - Ubuntu上也可以通过APT安装`liblua5.4-dev`，但生成项目文件时需要手动指定库名和头文件路径
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过APT等包管理器安装，需要静态编译
@@ -84,6 +85,12 @@ cp -r premake/* .
 ```bash
 chmod +x premake5
 ./premake5 gmake
+```
+
+如果你已经从APT安装Lua，改用以下命令，并将其中文件名和路径改为实际值：
+
+```bash
+./premake5 gmake --no-build-lua --lua-lib-name="lua5.4-c++" --lua-include-dir="/usr/include/lua5.4/" 
 ```
 
 这将在build文件夹中生成Makefile。
