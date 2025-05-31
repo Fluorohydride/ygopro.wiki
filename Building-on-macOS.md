@@ -13,7 +13,9 @@
 
 * **Homebrew**
 
-* **Xcode**
+* **Command Line Tools for Xcode**
+  - Usually installed automatically when installing Homebrew or Xcode
+  - The project does not use the Xcode IDE
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
   - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended

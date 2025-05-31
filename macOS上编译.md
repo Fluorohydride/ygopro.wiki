@@ -13,7 +13,9 @@
 
 * **Homebrew**
 
-* **Xcode**
+* **Command Line Tools for Xcode**
+  - 通常在安装Homebrew或Xcode时自动安装
+  - 项目不使用Xcode IDE
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
   - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
