@@ -6,6 +6,7 @@
 
 * **YGOPro发行版**
   - 用以获取卡片数据库和卡图等资源，其中数据库是必备的
+  - 也可根据[卡片数据库](https://github.com/Fluorohydride/ygopro/wiki/%E5%8D%A1%E7%89%87%E6%95%B0%E6%8D%AE%E5%BA%93)说明自行建立卡片数据库
 
 * **Git**
 
@@ -35,7 +36,7 @@ sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev 
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过APT等包管理器安装，需要静态编译
-  - 仅支持0.11.22版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.23版本，且需使用其中的 `miniaudio_split` 版本
 
 ## 2. 获取源代码
 

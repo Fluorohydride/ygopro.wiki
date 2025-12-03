@@ -74,7 +74,7 @@ CREATE TABLE texts(
 
 * `type`: Card type
   - Refer to `TYPE_*` in `constants.lua`
-  - Normal Spells and Normal Traps do not use `TYPE_NORMAL`
+  - Normal Spells and Normal Traps: type = `TYPE_SPELL`, type = `TYPE_TRAP` (do not use `TYPE_NORMAL`)
   - Trap Monsters do not have `TYPE_TRAPMONSTER` set in the database but require attributes, levels, ATK/DEF, etc.
 
 * `atk`: Card's attack points

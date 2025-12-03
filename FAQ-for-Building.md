@@ -12,10 +12,6 @@ Please refer to the [official documentation](https://docs.github.com/en/authenti
 
 After installing the DirectX SDK, restart your computer to ensure the PATH environment variable is properly applied.
 
-### _inflate_copyright and Other Symbol Redefinition Errors
-
-Freetype version 2.12.0 has compatibility issues; it is recommended to use version 2.11.1 or higher.
-
 ### swprintf_s is Not a Member of std Namespace
 
 The original Irrlicht engine forcibly redefines the `swprintf` function, which needs to be removed. Additionally, the original Irrlicht does not support Chinese input and paste functionality. Please use the [modified Irrlicht](https://github.com/mercury233/irrlicht).
@@ -35,6 +31,12 @@ The Irrlicht engine does not support this feature. We welcome community contribu
 ### Issues with Generating Project Files Using CMake
 
 Currently, CMake support is stalled. It is recommended to use Premake for building.
+
+### Support for Windows XP
+
+It is no longer supported. If you really need to support it, in theory you need to use old versions of libevent and Windows SDK, and no longer use functions like `mbsrtowcs` and `std::fopen`, then you can compile through.
+
+Note: You need to use Visual Studio 2019 or earlier versions, and install the XP support component for v141. Although Visual Studio 2022 can install the XP support for v141 and compile, it will report errors when running and cannot be used.
 
 ### About EDOPro
 

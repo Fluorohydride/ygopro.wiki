@@ -6,6 +6,7 @@
 
 * **YGOPro distribution**
   - Used to obtain card database and card images, the database is essential
+  - You can also build a card database by yourself according to the [Card Database](https://github.com/Fluorohydride/ygopro/wiki/Card-Database) description
 
 * **[Visual Studio](https://visualstudio.microsoft.com/vs/community/)**
   - Supports Visual Studio 2015 and higher versions
@@ -22,8 +23,8 @@
 
 Currently, there is no well-established automated solution for installing dependencies on Windows platform. It is recommended to manually download the source code of each library and compile them statically.
 
-* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)**
-  - Only version 2.0.22 has been thoroughly tested, newer versions may be compatible but have not been verified
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
+  - Only versions 2.0.22 and 2.1.12 have been thoroughly tested, newer versions may be compatible but have not been verified
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
@@ -35,7 +36,7 @@ Currently, there is no well-established automated solution for installing depend
   - Only versions 5.3.x and 5.4.x are supported
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - Only version 0.11.22 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.23 is supported, and you need to use the `miniaudio_split` version from it
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - Only the amalgamation version is supported
@@ -164,9 +165,7 @@ Then run `premake5` without the `--no-miniaudio-support-opus-vorbis` parameter.
 
 ### 5.2 Support for Windows XP
 
-When generating project files with premake5, add the `--winxp-support` parameter.
-
-Note: You need to use Visual Studio 2019 or earlier versions, and install the XP support component for v141. Although Visual Studio 2022 can install the XP support for v141 and compile, it will report errors when running and cannot be used.
+It is no longer supported.
 
 ## 6. Common Issues
 

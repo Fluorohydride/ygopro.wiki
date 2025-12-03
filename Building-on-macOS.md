@@ -8,6 +8,7 @@
 
 * **YGOPro distribution**
   - Used to obtain card database and card images, the database is essential
+  - You can also build a card database by yourself according to the [Card Database](https://github.com/Fluorohydride/ygopro/wiki/Card-Database) description
 
 * **Git**
 
@@ -40,7 +41,7 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through Homebrew or other package managers, static compilation is required
-  - Only version 0.11.22 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.23 is supported, and you need to use the `miniaudio_split` version from it
 
 ## 2. Getting the Source Code
 

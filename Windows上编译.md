@@ -6,6 +6,7 @@
 
 * **YGOPro发行版**
   - 用以获取卡片数据库和卡图等资源，其中数据库是必备的
+  - 也可根据[数据库说明](https://github.com/Fluorohydride/ygopro/wiki/%E5%8D%A1%E7%89%87%E6%95%B0%E6%8D%AE%E5%BA%93)自行建立卡片数据库
 
 * **[Visual Studio](https://visualstudio.microsoft.com/zh-hans/vs/community/)**
   - 支持 Visual Studio 2015 及更高版本
@@ -16,14 +17,14 @@
 * **[Git for Windows](https://gitforwindows.org/)**
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - 项目支持Premake和CMake两种构建系统，但Make近期无人维护，推荐使用Premake
+  - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
 
 ### 1.2 依赖库
 
 Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议手动下载各库源代码并进行静态编译。
 
-* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)**
-  - 仅2.0.22版本经过充分测试，新版本可能兼容但未经验证
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
+  - 仅2.0.22和2.1.12版本经过充分测试，新版本可能兼容但未经验证
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
@@ -35,7 +36,7 @@ Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议�
   - 仅支持5.3.x和5.4.x版本
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - 仅支持0.11.22版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.23版本，且需使用其中的 `miniaudio_split` 版本
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - 仅支持amalgamation版本
@@ -164,9 +165,7 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 
 ### 5.2 支持Windows XP
 
-使用premake5生成项目文件时，添加 `--winxp-support` 参数即可。
-
-注意：需使用Visual Studio 2019或更早版本，并安装v141的XP支持组件。目前Visual Studio 2022虽能安装v141的XP支持并编译，但运行时会报错，无法使用。
+现已不再支持。
 
 ## 6. 常见问题
 
