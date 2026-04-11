@@ -32,11 +32,14 @@ Currently, there is no well-established automated solution for installing depend
   - This is a modified version of Irrlicht with added Chinese support and other features
   - The original Irrlicht is not supported
 
+* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
+  - The IJG version of libjpeg is not supported
+
 * **[Lua](https://www.lua.org/download.html)**
   - Only versions 5.3.x and 5.4.x are supported
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - Only version 0.11.23 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - Only the amalgamation version is supported
@@ -73,6 +76,7 @@ Extract all downloaded dependency libraries to the project root directory and re
 * **libevent** → Rename to `event`
 * **Freetype** → Rename to `freetype`
 * **Irrlicht** → Rename to `irrlicht`
+* **libjpeg-turbo** → Rename to `jpeg`
 * **Lua** → Rename to `lua`
 * **miniaudio** → Rename to `miniaudio`
   - Copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder to replace the original files
@@ -112,6 +116,8 @@ After successful configuration, the project directory structure should look like
 │  ├─include
 │  └─source
 │      └─Irrlicht
+├─jpeg
+│  └─src
 ├─lua
 │  └─src
 ├─miniaudio

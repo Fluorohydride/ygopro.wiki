@@ -26,7 +26,7 @@
 通过Homebrew安装以下依赖：
 
 ```bash
-brew install premake freetype libevent libx11 sqlite zlib
+brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng
 ```
 
 以下依赖库需要手动下载**源代码**并静态编译：
@@ -41,7 +41,7 @@ brew install premake freetype libevent libx11 sqlite zlib
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过Homebrew等包管理器安装，需要静态编译
-  - 仅支持0.11.23版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
 
 ## 2. 获取源代码
 

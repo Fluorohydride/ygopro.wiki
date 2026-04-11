@@ -20,7 +20,7 @@
 Install the following system dependencies via APT:
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:
@@ -36,7 +36,7 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through APT or other package managers, static compilation is required
-  - Only version 0.11.23 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
 
 ## 2. Getting the Source Code
 

@@ -26,7 +26,7 @@
 Install the following dependencies via Homebrew:
 
 ```bash
-brew install premake freetype libevent libx11 sqlite zlib
+brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:
@@ -41,7 +41,7 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through Homebrew or other package managers, static compilation is required
-  - Only version 0.11.23 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
 
 ## 2. Getting the Source Code
 

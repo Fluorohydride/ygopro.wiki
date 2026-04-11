@@ -32,11 +32,14 @@ Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议�
   - 这是Irrlicht的修改版，增加了中文支持等功能
   - 不支持原版Irrlicht
 
+* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
+  - 不支持IJG版libjpeg
+
 * **[Lua](https://www.lua.org/download.html)**
   - 仅支持5.3.x和5.4.x版本
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - 仅支持0.11.23版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - 仅支持amalgamation版本
@@ -73,6 +76,7 @@ cd ..
 * **libevent** → 重命名为 `event`
 * **Freetype** → 重命名为 `freetype`
 * **Irrlicht** → 重命名为 `irrlicht`
+* **libjpeg-turbo** → 重命名为 `jpeg`
 * **Lua** → 重命名为 `lua`
 * **miniaudio** → 重命名为 `miniaudio`
   - 将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到 `miniaudio` 文件夹替换原文件
@@ -112,6 +116,8 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 │  ├─include
 │  └─source
 │      └─Irrlicht
+├─jpeg
+│  └─src
 ├─lua
 │  └─src
 ├─miniaudio

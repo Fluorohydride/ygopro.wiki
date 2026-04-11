@@ -20,7 +20,7 @@
 通过apt安装以下系统依赖库：
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev libxxf86vm-dev libsqlite3-dev libopusfile-dev libvorbis-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev
 ```
 
 需要手动下载源代码并静态编译的依赖库：
@@ -36,7 +36,7 @@ sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libglu1-mesa-dev 
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过APT等包管理器安装，需要静态编译
-  - 仅支持0.11.23版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
 
 ## 2. 获取源代码
 
