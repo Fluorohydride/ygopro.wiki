@@ -81,10 +81,14 @@ cd ..
 Extract all downloaded dependency libraries to the project root directory and rename them according to the following rules:
 
 * **libevent** → Rename to `event`
+  - Copy `premake/event/msvc-event-config.h` to `event/include/event2/`, rename to `event-config.h`
+  - Copy `event/WIN32-Code/nmake/evconfig-private.h` to `event/include/`
 * **Freetype** → Rename to `freetype`
 * **Irrlicht** → Rename to `irrlicht`
 * **libjpeg-turbo** → Rename to `jpeg`
+  - Copy or rename `jversion.h.in` in `jpeg/src/` to `jversion.h`
 * **libpng** → Rename to `png`
+  - Copy `png/scripts/pnglibconf.h.prebuilt` to `png/`, rename to `pnglibconf.h`
 * **zlib** → Rename to `zlib`
 * **Lua** → Rename to `lua`
 * **miniaudio** → Rename to `miniaudio`

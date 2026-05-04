@@ -81,10 +81,14 @@ cd ..
 将下载的所有依赖库解压至项目根目录，并按照以下规则命名：
 
 * **libevent** → 重命名为 `event`
+  - 将 `premake/event/msvc-event-config.h` 复制到 `event/include/event2/`，重命名为 `event-config.h`
+  - 将 `event/WIN32-Code/nmake/evconfig-private.h` 复制到 `event/include/`
 * **Freetype** → 重命名为 `freetype`
 * **Irrlicht** → 重命名为 `irrlicht`
 * **libjpeg-turbo** → 重命名为 `jpeg`
+  - 将 `jpeg/src/` 中的 `jversion.h.in` 复制或重命名为 `jversion.h`
 * **libpng** → 重命名为 `png`
+  - 将 `png/scripts/pnglibconf.h.prebuilt` 复制到 `png/`，重命名为 `pnglibconf.h`
 * **zlib** → 重命名为 `zlib`
 * **Lua** → 重命名为 `lua`
 * **miniaudio** → 重命名为 `miniaudio`
