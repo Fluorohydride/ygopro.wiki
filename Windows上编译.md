@@ -16,24 +16,31 @@
 
 * **[Git for Windows](https://gitforwindows.org/)**
 
+* **[NASM](https://www.nasm.us/)**
+  - 需要将nasm.exe所在路径添加到PATH环境变量中
+
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
+  - 项目目前只支持Premake构建系统，CMake因无人维护处于不可用状态
 
 ### 1.2 依赖库
 
 Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议手动下载各库源代码并进行静态编译。
 
 * **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
-  - 仅2.0.22和2.1.12版本经过充分测试，新版本可能兼容但未经验证
+  - 仅2.1.12版本经过充分测试
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - 这是Irrlicht的修改版，增加了中文支持等功能
-  - 不支持原版Irrlicht
+  - 如使用原版Irrlicht，不支持1.8版本，需使用未发布的1.9版（trunk），且输入法和剪切板将无法使用
 
 * **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
   - 不支持IJG版libjpeg
+
+* **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
+
+* **[zlib](https://github.com/madler/zlib/releases)**
 
 * **[Lua](https://www.lua.org/download.html)**
   - 仅支持5.3.x和5.4.x版本
@@ -77,6 +84,8 @@ cd ..
 * **Freetype** → 重命名为 `freetype`
 * **Irrlicht** → 重命名为 `irrlicht`
 * **libjpeg-turbo** → 重命名为 `jpeg`
+* **libpng** → 重命名为 `png`
+* **zlib** → 重命名为 `zlib`
 * **Lua** → 重命名为 `lua`
 * **miniaudio** → 重命名为 `miniaudio`
   - 将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到 `miniaudio` 文件夹替换原文件
@@ -96,6 +105,7 @@ cd ..
 
 ```bash
 premake5 vs2022 --no-miniaudio-support-opus-vorbis
+# 或 vs2026 等其他版本
 ```
 
 这将在build文件夹中生成Visual Studio解决方案文件(YGOPro.sln)。
@@ -122,10 +132,12 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 │  └─src
 ├─miniaudio
 ├─ocgcore
+├─png
 ├─script
 ├─sound
 ├─sqlite3
-└─textures
+├─textures
+└─zlib
 ```
 
 ### 3.3 编译项目

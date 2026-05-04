@@ -13,21 +13,21 @@
 * **build-essential**
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended
+  - The project currently only supports the Premake build system, CMake is unusable due to lack of maintenance
 
 ### 1.2 Dependencies
 
 Install the following system dependencies via APT:
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:
 
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - This is a modified version of Irrlicht with added Chinese support and other features
-  - The original Irrlicht is not supported
+  - If using the original Irrlicht, version 1.8 is not supported, you need to use the unreleased 1.9 version (trunk), and input methods and clipboard will not work
 
 * **[Lua](https://www.lua.org/download.html)**
   - Only versions 5.3.x and 5.4.x are supported

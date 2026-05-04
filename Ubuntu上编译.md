@@ -13,21 +13,21 @@
 * **build-essential**
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - 项目支持Premake和CMake两种构建系统，但CMake近期无人维护，推荐使用Premake
+  - 项目目前只支持Premake构建系统，CMake因无人维护处于不可用状态
 
 ### 1.2 依赖库
 
 通过apt安装以下系统依赖库：
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev
 ```
 
 需要手动下载源代码并静态编译的依赖库：
 
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - 这是Irrlicht的修改版，增加了中文支持等功能
-  - 不支持原版Irrlicht
+  - 如使用原版Irrlicht，不支持1.8版本，需使用未发布的1.9版（trunk），且输入法和剪切板将无法使用
 
 * **[Lua](https://www.lua.org/download.html)**
   - 仅支持5.3.x和5.4.x版本

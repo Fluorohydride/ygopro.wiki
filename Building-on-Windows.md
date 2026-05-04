@@ -16,24 +16,31 @@
 
 * **[Git for Windows](https://gitforwindows.org/)**
 
+* **[NASM](https://www.nasm.us/)**
+  - You need to add the path of nasm.exe to the PATH environment variable
+
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - The project supports both Premake and CMake build systems, but CMake has not been maintained recently, so Premake is recommended
+  - The project currently only supports the Premake build system, CMake is unusable due to lack of maintenance
 
 ### 1.2 Dependencies
 
 Currently, there is no well-established automated solution for installing dependencies on Windows platform. It is recommended to manually download the source code of each library and compile them statically.
 
 * **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
-  - Only versions 2.0.22 and 2.1.12 have been thoroughly tested, newer versions may be compatible but have not been verified
+  - Only version 2.1.12 has been thoroughly tested
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
 * **[Irrlicht](https://github.com/mercury233/irrlicht)**
   - This is a modified version of Irrlicht with added Chinese support and other features
-  - The original Irrlicht is not supported
+  - If using the original Irrlicht, version 1.8 is not supported, you need to use the unreleased 1.9 version (trunk), and input methods and clipboard will not work
 
 * **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
   - The IJG version of libjpeg is not supported
+
+* **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
+
+* **[zlib](https://github.com/madler/zlib/releases)**
 
 * **[Lua](https://www.lua.org/download.html)**
   - Only versions 5.3.x and 5.4.x are supported
@@ -77,6 +84,8 @@ Extract all downloaded dependency libraries to the project root directory and re
 * **Freetype** → Rename to `freetype`
 * **Irrlicht** → Rename to `irrlicht`
 * **libjpeg-turbo** → Rename to `jpeg`
+* **libpng** → Rename to `png`
+* **zlib** → Rename to `zlib`
 * **Lua** → Rename to `lua`
 * **miniaudio** → Rename to `miniaudio`
   - Copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder to replace the original files
@@ -96,6 +105,7 @@ Install premake5.exe and add it to the PATH environment variable, or place it di
 
 ```bash
 premake5 vs2022 --no-miniaudio-support-opus-vorbis
+# or vs2026 and other versions
 ```
 
 This will generate a Visual Studio solution file (YGOPro.sln) in the build folder.
@@ -122,10 +132,12 @@ After successful configuration, the project directory structure should look like
 │  └─src
 ├─miniaudio
 ├─ocgcore
+├─png
 ├─script
 ├─sound
 ├─sqlite3
-└─textures
+├─textures
+└─zlib
 ```
 
 ### 3.3 Compile the Project
