@@ -20,7 +20,7 @@
   - 需要将nasm.exe所在路径添加到PATH环境变量中
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - 项目目前只支持Premake构建系统，CMake因无人维护处于不可用状态
+  - 用于从描述文件生成工程文件
 
 ### 1.2 依赖库
 
@@ -41,6 +41,8 @@ Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议�
 * **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
 
 * **[zlib](https://github.com/madler/zlib/releases)**
+
+* **[XZ Utils](https://github.com/tukaani-project/xz/releases)**
 
 * **[Lua](https://www.lua.org/download.html)**
   - 仅支持5.3.x和5.4.x版本
@@ -90,6 +92,7 @@ cd ..
 * **libpng** → 重命名为 `png`
   - 将 `png/scripts/pnglibconf.h.prebuilt` 复制到 `png/`，重命名为 `pnglibconf.h`
 * **zlib** → 重命名为 `zlib`
+* **XZ Utils** → 重命名为 `lzma`
 * **Lua** → 重命名为 `lua`
 * **miniaudio** → 重命名为 `miniaudio`
   - 将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到 `miniaudio` 文件夹替换原文件
@@ -134,6 +137,7 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 │  └─src
 ├─lua
 │  └─src
+├─lzma
 ├─miniaudio
 ├─ocgcore
 ├─png

@@ -20,7 +20,7 @@
 Install the following system dependencies via APT:
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev liblzma-dev
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:

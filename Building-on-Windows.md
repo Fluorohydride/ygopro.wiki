@@ -20,7 +20,7 @@
   - You need to add the path of nasm.exe to the PATH environment variable
 
 * **[Premake](https://github.com/premake/premake-core/releases)**
-  - The project currently only supports the Premake build system, CMake is unusable due to lack of maintenance
+  - Used to generate project files from description files
 
 ### 1.2 Dependencies
 
@@ -41,6 +41,8 @@ Currently, there is no well-established automated solution for installing depend
 * **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
 
 * **[zlib](https://github.com/madler/zlib/releases)**
+
+* **[XZ Utils](https://github.com/tukaani-project/xz/releases)**
 
 * **[Lua](https://www.lua.org/download.html)**
   - Only versions 5.3.x and 5.4.x are supported
@@ -90,6 +92,7 @@ Extract all downloaded dependency libraries to the project root directory and re
 * **libpng** → Rename to `png`
   - Copy `png/scripts/pnglibconf.h.prebuilt` to `png/`, rename to `pnglibconf.h`
 * **zlib** → Rename to `zlib`
+* **XZ Utils** → Rename to `lzma`
 * **Lua** → Rename to `lua`
 * **miniaudio** → Rename to `miniaudio`
   - Copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder to replace the original files
@@ -134,6 +137,7 @@ After successful configuration, the project directory structure should look like
 │  └─src
 ├─lua
 │  └─src
+├─lzma
 ├─miniaudio
 ├─ocgcore
 ├─png

@@ -20,7 +20,7 @@
 通过apt安装以下系统依赖库：
 
 ```bash
-sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev
+sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev libopusfile-dev libvorbis-dev libjpeg-dev libpng-dev zlib1g-dev liblzma-dev
 ```
 
 需要手动下载源代码并静态编译的依赖库：

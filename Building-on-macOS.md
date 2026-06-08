@@ -26,7 +26,7 @@
 Install the following dependencies via Homebrew:
 
 ```bash
-brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng zlib
+brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng zlib xz
 ```
 
 Dependencies that need to be manually downloaded (source code) and statically compiled:

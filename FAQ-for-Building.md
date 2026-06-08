@@ -30,7 +30,7 @@ The Irrlicht engine does not support this feature. We welcome community contribu
 
 ### Issues with Generating Project Files Using CMake
 
-Currently, CMake support is stalled. It is recommended to use Premake for building.
+Currently, CMake is not supported. Please use Premake for building.
 
 ### Support for Windows XP
 

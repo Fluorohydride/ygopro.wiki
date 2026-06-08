@@ -26,7 +26,7 @@
 通过Homebrew安装以下依赖：
 
 ```bash
-brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng zlib
+brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis libjpeg-turbo libpng zlib xz
 ```
 
 以下依赖库需要手动下载**源代码**并静态编译：
