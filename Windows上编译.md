@@ -26,8 +26,8 @@
 
 Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议手动下载各库源代码并进行静态编译。
 
-* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
-  - 仅2.1.12版本经过充分测试
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.13-stable)**
+  - 仅2.1.13版本经过充分测试
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
@@ -35,7 +35,7 @@ Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议�
   - 这是Irrlicht的修改版，增加了中文支持等功能
   - 如使用原版Irrlicht，不支持1.8版本，需使用未发布的1.9版（trunk），且输入法和剪切板将无法使用
 
-* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
+* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases)**
   - 不支持IJG版libjpeg
 
 * **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
@@ -48,7 +48,7 @@ Windows平台下依赖库的安装目前缺乏完善的自动化方案，建议�
   - 仅支持5.3.x和5.4.x版本
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.26版本，且需使用其中的 `miniaudio_split` 版本
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - 仅支持amalgamation版本
@@ -115,7 +115,7 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 # 或 vs2026 等其他版本
 ```
 
-这将在build文件夹中生成Visual Studio解决方案文件(YGOPro.sln)。
+这将在 `build` 文件夹中生成Visual Studio解决方案文件 `YGOPro.sln`；使用 `vs2026` 时生成的是 `YGOPro.slnx`。
 
 ### 3.2 目录结构
 
@@ -150,9 +150,9 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 
 ### 3.3 编译项目
 
-在Visual Studio中打开 `YGOPro.sln`，选择 `Release` 或 `Debug` 模式，然后生成解决方案。
+在Visual Studio中打开 `build/YGOPro.sln`（VS2026 为 `build/YGOPro.slnx`），选择 `Release` 或 `Debug` 模式，然后生成解决方案。
 
-编译完成后，生成的可执行文件位于 `bin/release` 或 `bin/debug` 目录下。
+编译完成后，生成的可执行文件位于 `bin/release` 或 `bin/debug` 下对应的 `x86`、`x64` 或 `arm64` 子目录中。
 
 ## 4. 运行与调试
 
@@ -179,7 +179,7 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 
 * **[ogg](https://github.com/xiph/ogg/releases)**
 
-* **[opus](https://github.com/xiph/opus/releases)**
+* **[opus](https://opus-codec.org/downloads/)**
 
 * **[opusfile](https://github.com/xiph/opusfile/releases)**
 

@@ -36,7 +36,7 @@ sudo apt install libevent-dev libfreetype6-dev libgl1-mesa-dev libsqlite3-dev li
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过APT等包管理器安装，需要静态编译
-  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.26版本，且需使用其中的 `miniaudio_split` 版本
 
 ## 2. 获取源代码
 
@@ -68,13 +68,16 @@ cd ..
 * 将下载的Irrlicht解压到项目根目录，并重命名为 `irrlicht`
 * 将下载的Lua解压到项目根目录，并重命名为 `lua`
 * 下载miniaudio，并将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到项目根目录中的 `miniaudio` 文件夹（请手动创建）
+* 同时将miniaudio源码中的 `extras/decoders` 复制到项目的 `miniaudio/extras/decoders`，用于 Opus/Vorbis 支持。
+* 在Ubuntu 22等较旧的发行版中，可能需要手动下载XZ库的源码，并在premake生成项目文件时添加 `--build-lzma` 参数。
 
 ### 2.3 复制描述文件
 
 将premake文件夹内所有子文件夹复制到项目根目录，这些文件夹包含了编译各个依赖库所需的premake描述文件。
 
 ```bash
-cp -r premake/* .
+cp -pr premake/* .
+cp -pr resource/* .
 ```
 
 ## 3. 生成项目并编译

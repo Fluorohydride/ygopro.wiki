@@ -36,7 +36,7 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through APT or other package managers, static compilation is required
-  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.26 is supported, and you need to use the `miniaudio_split` version from it
 
 ## 2. Getting the Source Code
 
@@ -68,13 +68,16 @@ cd ..
 * Extract the downloaded Irrlicht to the project root directory and rename it to `irrlicht`
 * Extract the downloaded Lua to the project root directory and rename it to `lua`
 * Download miniaudio, and copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder in the project root directory (please create this folder manually)
+* Also copy `extras/decoders` from the miniaudio sources to `miniaudio/extras/decoders` in the project for Opus/Vorbis support.
+* On older distributions such as Ubuntu 22, you may need to manually download the XZ library sources and add `--build-lzma` when generating project files with Premake.
 
 ### 2.3 Copy Description Files
 
 Copy all subfolders in the premake folder to the project root directory. These folders contain the premake description files needed to compile each dependency library.
 
 ```bash
-cp -r premake/* .
+cp -pr premake/* .
+cp -pr resource/* .
 ```
 
 ## 3. Generate Project and Compile
@@ -88,7 +91,7 @@ chmod +x premake5
 ./premake5 gmake
 ```
 
-If you have installed Lua via APT, use the following command instead:
+If you have installed Lua via APT, use the following command instead, adjusting the library name and header path to match your installation:
 
 ```bash
 ./premake5 gmake --no-build-lua --lua-lib-name="lua5.4-c++" --lua-include-dir="/usr/include/lua5.4/" 

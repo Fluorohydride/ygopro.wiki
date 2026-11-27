@@ -41,7 +41,7 @@ Dependencies that need to be manually downloaded (source code) and statically co
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - Due to project specifics, it cannot be installed through Homebrew or other package managers, static compilation is required
-  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.26 is supported, and you need to use the `miniaudio_split` version from it
 
 ## 2. Getting the Source Code
 
@@ -73,29 +73,29 @@ cd ..
 * Extract the downloaded Irrlicht to the project root directory and rename it to `irrlicht`
 * Extract the downloaded Lua to the project root directory and rename it to `lua`
 * Download miniaudio, and copy the c and h files from `miniaudio/extras/miniaudio_split` to the `miniaudio` folder in the project root directory (please create this folder manually)
+* Also copy `extras/decoders` from the miniaudio sources to `miniaudio/extras/decoders` in the project for Opus/Vorbis support.
 
 ### 2.3 Copy Description Files
 
 Copy all subfolders in the premake folder to the project root directory. These folders contain the premake description files needed to compile each dependency library.
 
 ```bash
-cp -r premake/* .
+cp -pr premake/* .
+cp -pr resource/* .
 ```
 
 ## 3. Generate Project and Compile
 
 ### 3.1 Generate Project Files
 
-Use Premake to generate makefile:
+Use Premake to generate the Makefile. Explicitly specify the Homebrew sqlite and zlib paths to avoid selecting the system versions; use the following command on both Intel and Apple Silicon:
 
 ```bash
-premake5 gmake
-```
-
-If you are compiling on Apple Silicon, since Homebrew installs dependency libraries in a non-standard directory, you need to use the following command instead:
-
-```bash
-DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake
+DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake \
+  --sqlite-include-dir=$(brew --prefix sqlite)/include \
+  --sqlite-lib-dir=$(brew --prefix sqlite)/lib \
+  --zlib-include-dir=$(brew --prefix zlib)/include \
+  --zlib-lib-dir=$(brew --prefix zlib)/lib
 ```
 
 ### 3.2 Directory Structure
@@ -140,8 +140,8 @@ After compilation, the generated executable will be located in the `bin/release`
 
 2. Create a symbolic link for easier execution:
     ```bash
-    ln -s bin/release/YGOPro.app ./ygopro
-    # or ln -s bin/debug/YGOPro.app ./ygopro
+    ln -s bin/release/YGOPro ./ygopro
+    # or ln -s bin/debug/YGOPro ./ygopro
     ```
 
 3. Run `./ygopro`
@@ -152,7 +152,7 @@ After compilation, the generated executable will be located in the `bin/release`
 
     ```bash
     mkdir -p ygopro.app/Contents/MacOS
-    cp ./bin/release/YGOPro.app ./ygopro.app/Contents/MacOS/ygopro
+    cp ./bin/release/YGOPro ./ygopro.app/Contents/MacOS/ygopro
     ```
 
 2. Run the program

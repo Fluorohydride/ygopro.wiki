@@ -41,7 +41,7 @@ brew install premake freetype libevent libx11 sqlite opus opusfile libvorbis lib
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
   - 因项目特点，无法通过Homebrew等包管理器安装，需要静态编译
-  - 仅支持0.11.25版本，且需使用其中的 `miniaudio_split` 版本
+  - 仅支持0.11.26版本，且需使用其中的 `miniaudio_split` 版本
 
 ## 2. 获取源代码
 
@@ -73,29 +73,29 @@ cd ..
 * 将下载的Irrlicht解压到项目根目录，并重命名为 `irrlicht`
 * 将下载的Lua解压到项目根目录，并重命名为 `lua`
 * 下载miniaudio，并将 `miniaudio/extras/miniaudio_split` 中的c和h文件复制到项目根目录中的 `miniaudio` 文件夹（请手动创建）
+* 同时将miniaudio源码中的 `extras/decoders` 复制到项目的 `miniaudio/extras/decoders`，用于 Opus/Vorbis 支持。
 
 ### 2.3 复制描述文件
 
 将premake文件夹内所有子文件夹复制到项目根目录，这些文件夹包含了编译各个依赖库所需的premake描述文件。
 
 ```bash
-cp -r premake/* .
+cp -pr premake/* .
+cp -pr resource/* .
 ```
 
 ## 3. 生成项目并编译
 
 ### 3.1 生成项目文件
 
-使用Premake生成makefile：
+使用Premake生成makefile。显式指定Homebrew的sqlite和zlib路径，避免使用系统自带版本；Intel和 Apple Silicon均使用以下命令：
 
 ```bash
-premake5 gmake
-```
-
-如果是在Apple Silicon上编译，因为Homebrew把依赖库安装在了非标准的目录下，需要改为使用以下命令：
-
-```bash
-DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake
+DYLD_LIBRARY_PATH=$(brew --prefix)/lib premake5 gmake \
+  --sqlite-include-dir=$(brew --prefix sqlite)/include \
+  --sqlite-lib-dir=$(brew --prefix sqlite)/lib \
+  --zlib-include-dir=$(brew --prefix zlib)/include \
+  --zlib-lib-dir=$(brew --prefix zlib)/lib
 ```
 
 ### 3.2 目录结构
@@ -140,8 +140,8 @@ make config=release # 或 make config=debug
 
 2. 建立符号链接以便于运行：
     ```bash
-    ln -s bin/release/YGOPro.app ./ygopro
-    # 或 ln -s bin/debug/YGOPro.app ./ygopro
+    ln -s bin/release/YGOPro ./ygopro
+    # 或 ln -s bin/debug/YGOPro ./ygopro
     ```
 
 3. 运行 `./ygopro`
@@ -152,7 +152,7 @@ make config=release # 或 make config=debug
 
     ```bash
     mkdir -p ygopro.app/Contents/MacOS
-    cp ./bin/release/YGOPro.app ./ygopro.app/Contents/MacOS/ygopro
+    cp ./bin/release/YGOPro ./ygopro.app/Contents/MacOS/ygopro
     ```
 
 2. 运行程序

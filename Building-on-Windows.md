@@ -26,8 +26,8 @@
 
 Currently, there is no well-established automated solution for installing dependencies on Windows platform. It is recommended to manually download the source code of each library and compile them statically.
 
-* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.12-stable)**
-  - Only version 2.1.12 has been thoroughly tested
+* **[libevent](https://github.com/libevent/libevent/releases/tag/release-2.1.13-stable)**
+  - Only version 2.1.13 has been thoroughly tested
 
 * **[FreeType](https://sourceforge.net/projects/freetype/files/freetype2/)**
 
@@ -35,7 +35,7 @@ Currently, there is no well-established automated solution for installing depend
   - This is a modified version of Irrlicht with added Chinese support and other features
   - If using the original Irrlicht, version 1.8 is not supported, you need to use the unreleased 1.9 version (trunk), and input methods and clipboard will not work
 
-* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.4.1)**
+* **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases)**
   - The IJG version of libjpeg is not supported
 
 * **[libpng](https://sourceforge.net/projects/libpng/files/libpng16/)**
@@ -48,7 +48,7 @@ Currently, there is no well-established automated solution for installing depend
   - Only versions 5.3.x and 5.4.x are supported
 
 * **[miniaudio](https://github.com/mackron/miniaudio)**
-  - Only version 0.11.25 is supported, and you need to use the `miniaudio_split` version from it
+  - Only version 0.11.26 is supported, and you need to use the `miniaudio_split` version from it
 
 * **[SQLite](https://www.sqlite.org/download.html)**
   - Only the amalgamation version is supported
@@ -115,7 +115,7 @@ premake5 vs2022 --no-miniaudio-support-opus-vorbis
 # or vs2026 and other versions
 ```
 
-This will generate a Visual Studio solution file (YGOPro.sln) in the build folder.
+This generates the Visual Studio solution file `YGOPro.sln` in the `build` folder, or `YGOPro.slnx` when using `vs2026`.
 
 ### 3.2 Directory Structure
 
@@ -150,9 +150,9 @@ After successful configuration, the project directory structure should look like
 
 ### 3.3 Compile the Project
 
-Open `YGOPro.sln` in Visual Studio, select `Release` or `Debug` mode, then build the solution.
+Open `build/YGOPro.sln` (`build/YGOPro.slnx` for VS2026) in Visual Studio, select `Release` or `Debug` mode, then build the solution.
 
-After compilation, the generated executable will be located in the `bin/release` or `bin/debug` directory.
+After compilation, the generated executable will be located in the corresponding `x86`, `x64` or `arm64` subdirectory of `bin/release` or `bin/debug`.
 
 ## 4. Running and Debugging
 
@@ -179,7 +179,7 @@ Install the following 4 additional libraries:
 
 * **[ogg](https://github.com/xiph/ogg/releases)**
 
-* **[opus](https://github.com/xiph/opus/releases)**
+* **[opus](https://opus-codec.org/downloads/)**
 
 * **[opusfile](https://github.com/xiph/opusfile/releases)**
 
